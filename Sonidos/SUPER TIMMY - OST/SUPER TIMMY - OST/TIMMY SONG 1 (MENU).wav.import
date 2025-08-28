@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://di2i7m44014iu"
+path="res://.godot/imported/TIMMY SONG 1 (MENU).wav-f102369d3d42351850e85b1a8b898bba.sample"
+
+[deps]
+
+source_file="res://Sonidos/SUPER TIMMY - OST/SUPER TIMMY - OST/TIMMY SONG 1 (MENU).wav"
+dest_files=["res://.godot/imported/TIMMY SONG 1 (MENU).wav-f102369d3d42351850e85b1a8b898bba.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

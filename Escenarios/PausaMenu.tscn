@@ -1,0 +1,55 @@
+[gd_scene load_steps=3 format=3 uid="uid://pihnvet3usp7"]
+
+[ext_resource type="Script" path="res://Scripts/PausaMenu.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dta16x251yufp" path="res://Graficos/assets fabrica/Imagenes/pausaSupertimmy.png" id="2_0kvux"]
+
+[node name="PausaMenu" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 1150.0
+offset_bottom = 645.0
+texture = ExtResource("2_0kvux")
+expand_mode = 1
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BtnReanudar" type="Button" parent="Panel"]
+process_mode = 3
+layout_mode = 2
+offset_left = 238.0
+offset_top = 209.0
+offset_right = 525.0
+offset_bottom = 269.0
+size_flags_horizontal = 3
+text = "Reanudar
+"
+
+[node name="BtnReiniciar" type="Button" parent="Panel"]
+process_mode = 3
+layout_mode = 2
+offset_left = 235.0
+offset_top = 340.0
+offset_right = 530.0
+offset_bottom = 407.0
+size_flags_horizontal = 3
+text = "Reiniciar Nivel"
+
+[node name="BtnMenuPrincipal" type="Button" parent="Panel"]
+process_mode = 3
+layout_mode = 2
+offset_left = 236.0
+offset_top = 468.0
+offset_right = 528.0
+offset_bottom = 537.0
+size_flags_horizontal = 3
+text = "Volver al Menú Principal"
+
+[connection signal="pressed" from="Panel/BtnReanudar" to="." method="_on_btn_reanudar_pressed"]
+[connection signal="pressed" from="Panel/BtnReiniciar" to="." method="_on_btn_reiniciar_pressed"]
+[connection signal="pressed" from="Panel/BtnMenuPrincipal" to="." method="_on_btn_menu_principal_pressed"]

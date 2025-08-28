@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://c0gghelrdmjdu"]
+
+[ext_resource type="Script" path="res://Scripts/musica_fondo.gd" id="1_3c3rl"]
+
+[node name="MusicaFondo" type="Node2D"]
+script = ExtResource("1_3c3rl")
+
+[node name="AudioStream" type="AudioStreamPlayer2D" parent="."]

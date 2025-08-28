@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://bcw38sfxpbd1q"]
+
+[ext_resource type="Script" path="res://Scripts/plataforma.gd" id="1_5nrhr"]
+[ext_resource type="Texture2D" uid="uid://byridi8wlblfv" path="res://Graficos/assets fabrica/7 Levels/Tiled/plataforma.png" id="1_hdhmj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h7eg1"]
+size = Vector2(43, 16)
+
+[node name="Plataforma" type="CharacterBody2D"]
+script = ExtResource("1_5nrhr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 2)
+shape = SubResource("RectangleShape2D_h7eg1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_hdhmj")
+
+[node name="RayCastDerecha" type="RayCast2D" parent="."]
+target_position = Vector2(41, 0)
+
+[node name="RayCastIzquierda" type="RayCast2D" parent="." groups=["plataforma_movil"]]
+target_position = Vector2(-36, 0)

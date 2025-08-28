@@ -1,0 +1,851 @@
+[gd_scene load_steps=20 format=4 uid="uid://g420q3n058bq"]
+
+[ext_resource type="Script" path="res://Scripts/pantalla_juego.gd" id="1_dfdb8"]
+[ext_resource type="Texture2D" uid="uid://b1i0lxasi00xd" path="res://Graficos/assets fabrica/2 Locations/Tiles/Tileset.png" id="1_eh1kv"]
+[ext_resource type="Texture2D" uid="uid://bsjo0oy60jtj0" path="res://Graficos/assets fabrica/2 Locations/Backgrounds/4.png" id="1_i2cpw"]
+[ext_resource type="Texture2D" uid="uid://cov4aehnpbwka" path="res://Graficos/assets fabrica/3 Objects/Boxes/1_Idle.png" id="3_87oo0"]
+[ext_resource type="Texture2D" uid="uid://yes2koqgsxy5" path="res://Graficos/assets fabrica/7 Levels/Tiled/GUI.png" id="3_n3hoc"]
+[ext_resource type="Script" path="res://Scripts/monedaManager.gd" id="7_av2s6"]
+[ext_resource type="PackedScene" uid="uid://lwf2cuhcuke2" path="res://Escenarios/character_body_2d.tscn" id="9_wt5cm"]
+[ext_resource type="PackedScene" uid="uid://c7xu3gfxpax67" path="res://Escenarios/moneda.tscn" id="10_8cx6n"]
+[ext_resource type="PackedScene" uid="uid://mvtplqud3mve" path="res://Escenarios/bandera.tscn" id="10_bjc26"]
+[ext_resource type="PackedScene" uid="uid://pihnvet3usp7" path="res://Escenarios/PausaMenu.tscn" id="12_d66pi"]
+[ext_resource type="PackedScene" uid="uid://cgx4fsus4i1xp" path="res://Escenarios/pinchos.tscn" id="12_l5tu8"]
+[ext_resource type="PackedScene" uid="uid://2e8f1q2i5o4g" path="res://Escenarios/enemigo.tscn" id="15_ouj65"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_45r5j"]
+texture = ExtResource("1_i2cpw")
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrain = 0
+0:0/0/terrains_peering_bit/right_side = 0
+0:0/0/terrains_peering_bit/bottom_right_corner = 0
+0:0/0/terrains_peering_bit/bottom_side = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrain = 0
+1:0/0/terrains_peering_bit/right_side = 0
+1:0/0/terrains_peering_bit/bottom_right_corner = 0
+1:0/0/terrains_peering_bit/bottom_side = 0
+1:0/0/terrains_peering_bit/bottom_left_corner = 0
+1:0/0/terrains_peering_bit/left_side = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrain = 0
+2:0/0/terrains_peering_bit/right_side = 0
+2:0/0/terrains_peering_bit/bottom_right_corner = 0
+2:0/0/terrains_peering_bit/bottom_side = 0
+2:0/0/terrains_peering_bit/bottom_left_corner = 0
+2:0/0/terrains_peering_bit/left_side = 0
+3:0/0 = 0
+3:0/0/terrain_set = 0
+3:0/0/terrain = 0
+3:0/0/terrains_peering_bit/bottom_side = 0
+3:0/0/terrains_peering_bit/bottom_left_corner = 0
+3:0/0/terrains_peering_bit/left_side = 0
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrain = 0
+0:1/0/terrains_peering_bit/right_side = 0
+0:1/0/terrains_peering_bit/bottom_right_corner = 0
+0:1/0/terrains_peering_bit/bottom_side = 0
+0:1/0/terrains_peering_bit/top_side = 0
+0:1/0/terrains_peering_bit/top_right_corner = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 0
+1:1/0/terrains_peering_bit/right_side = 0
+1:1/0/terrains_peering_bit/bottom_right_corner = 0
+1:1/0/terrains_peering_bit/bottom_side = 0
+1:1/0/terrains_peering_bit/bottom_left_corner = 0
+1:1/0/terrains_peering_bit/left_side = 0
+1:1/0/terrains_peering_bit/top_left_corner = 0
+1:1/0/terrains_peering_bit/top_side = 0
+1:1/0/terrains_peering_bit/top_right_corner = 0
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrain = 0
+2:1/0/terrains_peering_bit/right_side = 0
+2:1/0/terrains_peering_bit/bottom_right_corner = 0
+2:1/0/terrains_peering_bit/bottom_side = 0
+2:1/0/terrains_peering_bit/bottom_left_corner = 0
+2:1/0/terrains_peering_bit/left_side = 0
+2:1/0/terrains_peering_bit/top_left_corner = 0
+2:1/0/terrains_peering_bit/top_side = 0
+2:1/0/terrains_peering_bit/top_right_corner = 0
+3:1/0 = 0
+3:1/0/terrain_set = 0
+3:1/0/terrain = 0
+3:1/0/terrains_peering_bit/bottom_side = 0
+3:1/0/terrains_peering_bit/bottom_left_corner = 0
+3:1/0/terrains_peering_bit/left_side = 0
+3:1/0/terrains_peering_bit/top_left_corner = 0
+3:1/0/terrains_peering_bit/top_side = 0
+0:2/0 = 0
+0:2/0/terrain_set = 0
+0:2/0/terrain = 0
+0:2/0/terrains_peering_bit/right_side = 0
+0:2/0/terrains_peering_bit/bottom_right_corner = 0
+0:2/0/terrains_peering_bit/bottom_side = 0
+0:2/0/terrains_peering_bit/top_side = 0
+0:2/0/terrains_peering_bit/top_right_corner = 0
+1:2/0 = 0
+1:2/0/terrain_set = 0
+1:2/0/terrain = 0
+1:2/0/terrains_peering_bit/right_side = 0
+1:2/0/terrains_peering_bit/bottom_right_corner = 0
+1:2/0/terrains_peering_bit/bottom_side = 0
+1:2/0/terrains_peering_bit/bottom_left_corner = 0
+1:2/0/terrains_peering_bit/left_side = 0
+1:2/0/terrains_peering_bit/top_left_corner = 0
+1:2/0/terrains_peering_bit/top_side = 0
+1:2/0/terrains_peering_bit/top_right_corner = 0
+2:2/0 = 0
+2:2/0/terrain_set = 0
+2:2/0/terrain = 0
+2:2/0/terrains_peering_bit/right_side = 0
+2:2/0/terrains_peering_bit/bottom_right_corner = 0
+2:2/0/terrains_peering_bit/bottom_side = 0
+2:2/0/terrains_peering_bit/bottom_left_corner = 0
+2:2/0/terrains_peering_bit/left_side = 0
+2:2/0/terrains_peering_bit/top_left_corner = 0
+2:2/0/terrains_peering_bit/top_side = 0
+2:2/0/terrains_peering_bit/top_right_corner = 0
+3:2/0 = 0
+3:2/0/terrain_set = 0
+3:2/0/terrain = 0
+3:2/0/terrains_peering_bit/bottom_side = 0
+3:2/0/terrains_peering_bit/bottom_left_corner = 0
+3:2/0/terrains_peering_bit/left_side = 0
+3:2/0/terrains_peering_bit/top_left_corner = 0
+3:2/0/terrains_peering_bit/top_side = 0
+0:3/0 = 0
+0:3/0/terrain_set = 0
+0:3/0/terrain = 0
+0:3/0/terrains_peering_bit/right_side = 0
+0:3/0/terrains_peering_bit/top_side = 0
+0:3/0/terrains_peering_bit/top_right_corner = 0
+1:3/0 = 0
+1:3/0/terrain_set = 0
+1:3/0/terrain = 0
+1:3/0/terrains_peering_bit/right_side = 0
+1:3/0/terrains_peering_bit/left_side = 0
+1:3/0/terrains_peering_bit/top_left_corner = 0
+1:3/0/terrains_peering_bit/top_side = 0
+1:3/0/terrains_peering_bit/top_right_corner = 0
+2:3/0 = 0
+2:3/0/terrain_set = 0
+2:3/0/terrain = 0
+2:3/0/terrains_peering_bit/right_side = 0
+2:3/0/terrains_peering_bit/left_side = 0
+2:3/0/terrains_peering_bit/top_left_corner = 0
+2:3/0/terrains_peering_bit/top_side = 0
+2:3/0/terrains_peering_bit/top_right_corner = 0
+3:3/0 = 0
+3:3/0/terrain_set = 0
+3:3/0/terrain = 0
+3:3/0/terrains_peering_bit/left_side = 0
+3:3/0/terrains_peering_bit/top_left_corner = 0
+3:3/0/terrains_peering_bit/top_side = 0
+
+[sub_resource type="TileSet" id="TileSet_wg4nh"]
+physics_layer_0/collision_layer = 2
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Fondo"
+terrain_set_0/terrain_0/color = Color(0, 0.393887, 0.67731, 1)
+sources/0 = SubResource("TileSetAtlasSource_45r5j")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bxcrj"]
+texture = ExtResource("1_eh1kv")
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrain = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/terrains_peering_bit/right_side = 0
+0:0/0/terrains_peering_bit/bottom_right_corner = 0
+0:0/0/terrains_peering_bit/bottom_side = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrain = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0/terrains_peering_bit/right_side = 0
+1:0/0/terrains_peering_bit/bottom_right_corner = 0
+1:0/0/terrains_peering_bit/bottom_side = 0
+1:0/0/terrains_peering_bit/bottom_left_corner = 0
+1:0/0/terrains_peering_bit/left_side = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrain = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0/terrains_peering_bit/bottom_side = 0
+2:0/0/terrains_peering_bit/bottom_left_corner = 0
+2:0/0/terrains_peering_bit/left_side = 0
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrain = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0/terrains_peering_bit/right_side = 0
+0:1/0/terrains_peering_bit/bottom_right_corner = 0
+0:1/0/terrains_peering_bit/bottom_side = 0
+0:1/0/terrains_peering_bit/top_side = 0
+0:1/0/terrains_peering_bit/top_right_corner = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0/terrains_peering_bit/right_side = 0
+1:1/0/terrains_peering_bit/bottom_right_corner = 0
+1:1/0/terrains_peering_bit/bottom_side = 0
+1:1/0/terrains_peering_bit/bottom_left_corner = 0
+1:1/0/terrains_peering_bit/left_side = 0
+1:1/0/terrains_peering_bit/top_left_corner = 0
+1:1/0/terrains_peering_bit/top_side = 0
+1:1/0/terrains_peering_bit/top_right_corner = 0
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrain = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0/terrains_peering_bit/bottom_side = 0
+2:1/0/terrains_peering_bit/bottom_left_corner = 0
+2:1/0/terrains_peering_bit/left_side = 0
+2:1/0/terrains_peering_bit/top_left_corner = 0
+2:1/0/terrains_peering_bit/top_side = 0
+3:1/0 = 0
+3:1/0/terrain_set = 0
+3:1/0/terrain = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:1/0/terrains_peering_bit/bottom_right_corner = 0
+3:1/0/terrains_peering_bit/bottom_side = 0
+3:1/0/terrains_peering_bit/bottom_left_corner = 0
+3:1/0/terrains_peering_bit/left_side = 0
+3:1/0/terrains_peering_bit/top_left_corner = 0
+4:1/0 = 0
+4:1/0/terrain_set = 0
+4:1/0/terrain = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:1/0/terrains_peering_bit/right_side = 0
+4:1/0/terrains_peering_bit/bottom_right_corner = 0
+4:1/0/terrains_peering_bit/bottom_side = 0
+4:1/0/terrains_peering_bit/bottom_left_corner = 0
+4:1/0/terrains_peering_bit/top_right_corner = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+0:2/0 = 0
+0:2/0/terrain_set = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:2/0/terrains_peering_bit/top_side = 0
+0:2/0/terrains_peering_bit/top_right_corner = 0
+1:2/0 = 0
+1:2/0/terrain_set = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0/terrains_peering_bit/top_left_corner = 0
+1:2/0/terrains_peering_bit/top_side = 0
+1:2/0/terrains_peering_bit/top_right_corner = 0
+2:2/0 = 0
+2:2/0/terrain_set = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0/terrains_peering_bit/top_left_corner = 0
+2:2/0/terrains_peering_bit/top_side = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+15:2/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+12:4/0 = 0
+13:4/0 = 0
+14:4/0 = 0
+15:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+12:5/0 = 0
+13:5/0 = 0
+14:5/0 = 0
+15:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+13:6/0 = 0
+14:6/0 = 0
+15:6/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+6:8/0 = 0
+6:8/0/terrain_set = 0
+6:8/0/terrain = 1
+6:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:8/0/terrains_peering_bit/right_side = 1
+6:8/0/terrains_peering_bit/bottom_right_corner = 1
+6:8/0/terrains_peering_bit/bottom_side = 1
+7:8/0 = 0
+7:8/0/terrain_set = 0
+7:8/0/terrain = 1
+7:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:8/0/terrains_peering_bit/right_side = 1
+7:8/0/terrains_peering_bit/bottom_right_corner = 1
+7:8/0/terrains_peering_bit/bottom_side = 1
+7:8/0/terrains_peering_bit/bottom_left_corner = 1
+7:8/0/terrains_peering_bit/left_side = 1
+8:8/0 = 0
+8:8/0/terrain_set = 0
+8:8/0/terrain = 1
+8:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:8/0/terrains_peering_bit/right_side = 1
+8:8/0/terrains_peering_bit/bottom_right_corner = 1
+8:8/0/terrains_peering_bit/bottom_side = 1
+8:8/0/terrains_peering_bit/bottom_left_corner = 1
+8:8/0/terrains_peering_bit/left_side = 1
+9:8/0 = 0
+9:8/0/terrain_set = 0
+9:8/0/terrain = 1
+9:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:8/0/terrains_peering_bit/right_side = 1
+9:8/0/terrains_peering_bit/bottom_right_corner = 1
+9:8/0/terrains_peering_bit/bottom_side = 1
+9:8/0/terrains_peering_bit/bottom_left_corner = 1
+9:8/0/terrains_peering_bit/left_side = 1
+10:8/0 = 0
+10:8/0/terrain_set = 0
+10:8/0/terrain = 1
+10:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:8/0/terrains_peering_bit/bottom_side = 1
+10:8/0/terrains_peering_bit/bottom_left_corner = 1
+10:8/0/terrains_peering_bit/left_side = 1
+12:8/0 = 0
+12:8/0/terrain_set = 0
+12:8/0/terrain = 2
+12:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -3.125, -8, -3.25)
+12:8/0/terrains_peering_bit/right_side = 2
+12:8/0/terrains_peering_bit/bottom_right_corner = 2
+12:8/0/terrains_peering_bit/bottom_side = 2
+12:8/0/terrains_peering_bit/bottom_left_corner = 2
+12:8/0/terrains_peering_bit/left_side = 2
+13:8/0 = 0
+13:8/0/terrain_set = 0
+13:8/0/terrain = 2
+13:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -3.125, -8, -3.25)
+13:8/0/terrains_peering_bit/right_side = 2
+13:8/0/terrains_peering_bit/bottom_right_corner = 2
+13:8/0/terrains_peering_bit/bottom_side = 2
+13:8/0/terrains_peering_bit/bottom_left_corner = 2
+13:8/0/terrains_peering_bit/left_side = 2
+14:8/0 = 0
+14:8/0/terrain_set = 0
+14:8/0/terrain = 2
+14:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -3.125, -8, -3.25)
+14:8/0/terrains_peering_bit/right_side = 2
+14:8/0/terrains_peering_bit/bottom_right_corner = 2
+14:8/0/terrains_peering_bit/bottom_side = 2
+14:8/0/terrains_peering_bit/bottom_left_corner = 2
+14:8/0/terrains_peering_bit/left_side = 2
+0:9/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+6:9/0 = 0
+6:9/0/terrain_set = 0
+6:9/0/terrain = 1
+6:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:9/0/terrains_peering_bit/right_side = 1
+6:9/0/terrains_peering_bit/bottom_right_corner = 1
+6:9/0/terrains_peering_bit/bottom_side = 1
+6:9/0/terrains_peering_bit/top_side = 1
+6:9/0/terrains_peering_bit/top_right_corner = 1
+7:9/0 = 0
+7:9/0/terrain_set = 0
+7:9/0/terrain = 1
+7:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:9/0/terrains_peering_bit/right_side = 1
+7:9/0/terrains_peering_bit/bottom_right_corner = 1
+7:9/0/terrains_peering_bit/bottom_side = 1
+7:9/0/terrains_peering_bit/bottom_left_corner = 1
+7:9/0/terrains_peering_bit/left_side = 1
+7:9/0/terrains_peering_bit/top_left_corner = 1
+7:9/0/terrains_peering_bit/top_side = 1
+7:9/0/terrains_peering_bit/top_right_corner = 1
+8:9/0 = 0
+8:9/0/terrain_set = 0
+8:9/0/terrain = 1
+8:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:9/0/terrains_peering_bit/right_side = 1
+8:9/0/terrains_peering_bit/bottom_side = 1
+8:9/0/terrains_peering_bit/bottom_left_corner = 1
+8:9/0/terrains_peering_bit/left_side = 1
+8:9/0/terrains_peering_bit/top_left_corner = 1
+8:9/0/terrains_peering_bit/top_side = 1
+8:9/0/terrains_peering_bit/top_right_corner = 1
+9:9/0 = 0
+9:9/0/terrain_set = 0
+9:9/0/terrain = 1
+9:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:9/0/terrains_peering_bit/right_side = 1
+9:9/0/terrains_peering_bit/left_side = 1
+9:9/0/terrains_peering_bit/top_left_corner = 1
+9:9/0/terrains_peering_bit/top_side = 1
+9:9/0/terrains_peering_bit/top_right_corner = 1
+10:9/0 = 0
+10:9/0/terrain_set = 0
+10:9/0/terrain = 1
+10:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:9/0/terrains_peering_bit/left_side = 1
+10:9/0/terrains_peering_bit/top_left_corner = 1
+10:9/0/terrains_peering_bit/top_side = 1
+12:9/0 = 0
+13:9/0 = 0
+14:9/0 = 0
+0:10/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+6:10/0 = 0
+6:10/0/terrain_set = 0
+6:10/0/terrain = 1
+6:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:10/0/terrains_peering_bit/right_side = 1
+6:10/0/terrains_peering_bit/top_side = 1
+6:10/0/terrains_peering_bit/top_right_corner = 1
+7:10/0 = 0
+7:10/0/terrain_set = 0
+7:10/0/terrain = 1
+7:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:10/0/terrains_peering_bit/right_side = 1
+7:10/0/terrains_peering_bit/left_side = 1
+7:10/0/terrains_peering_bit/top_left_corner = 1
+7:10/0/terrains_peering_bit/top_side = 1
+7:10/0/terrains_peering_bit/top_right_corner = 1
+8:10/0 = 0
+8:10/0/terrain_set = 0
+8:10/0/terrain = 1
+8:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:10/0/terrains_peering_bit/left_side = 1
+8:10/0/terrains_peering_bit/top_left_corner = 1
+8:10/0/terrains_peering_bit/top_side = 1
+12:10/0 = 0
+13:10/0 = 0
+14:10/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_213ds"]
+texture = ExtResource("3_87oo0")
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrain = 3
+0:0/0/terrains_peering_bit/right_side = 3
+0:0/0/terrains_peering_bit/bottom_side = 3
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrain = 3
+1:0/0/terrains_peering_bit/bottom_side = 3
+1:0/0/terrains_peering_bit/left_side = 3
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrain = 3
+0:1/0/terrains_peering_bit/right_side = 3
+0:1/0/terrains_peering_bit/top_side = 3
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 3
+1:1/0/terrains_peering_bit/left_side = 3
+1:1/0/terrains_peering_bit/top_side = 3
+
+[sub_resource type="TileSet" id="TileSet_t8a1h"]
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Claro"
+terrain_set_0/terrain_0/color = Color(0.691707, 1.44392e-06, 0.414616, 1)
+terrain_set_0/terrain_1/name = "Cajas"
+terrain_set_0/terrain_1/color = Color(0.142596, 0.532008, 0, 1)
+terrain_set_0/terrain_2/name = "BarrasMadera"
+terrain_set_0/terrain_2/color = Color(0.635014, 0.428872, 0, 1)
+terrain_set_0/terrain_3/name = "Terrain 3"
+terrain_set_0/terrain_3/color = Color(0.375, 0.5, 0.25, 1)
+sources/0 = SubResource("TileSetAtlasSource_bxcrj")
+sources/2 = SubResource("TileSetAtlasSource_213ds")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jnmnn"]
+texture = ExtResource("3_n3hoc")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+12:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+0:4/0 = 0
+0:4/0/terrain_set = 0
+0:4/0/terrain = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:4/0/terrains_peering_bit/right_side = 0
+0:4/0/terrains_peering_bit/bottom_right_corner = 0
+0:4/0/terrains_peering_bit/bottom_side = 0
+1:4/0 = 0
+1:4/0/terrain_set = 0
+1:4/0/terrain = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:4/0/terrains_peering_bit/right_side = 0
+1:4/0/terrains_peering_bit/bottom_right_corner = 0
+1:4/0/terrains_peering_bit/bottom_side = 0
+1:4/0/terrains_peering_bit/bottom_left_corner = 0
+1:4/0/terrains_peering_bit/left_side = 0
+2:4/0 = 0
+2:4/0/terrain_set = 0
+2:4/0/terrain = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:4/0/terrains_peering_bit/bottom_side = 0
+2:4/0/terrains_peering_bit/bottom_left_corner = 0
+2:4/0/terrains_peering_bit/left_side = 0
+3:4/0 = 0
+3:4/0/terrain_set = 0
+3:4/0/terrain = 0
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:4/0/terrains_peering_bit/right_side = 0
+3:4/0/terrains_peering_bit/bottom_side = 0
+3:4/0/terrains_peering_bit/bottom_left_corner = 0
+3:4/0/terrains_peering_bit/left_side = 0
+3:4/0/terrains_peering_bit/top_left_corner = 0
+3:4/0/terrains_peering_bit/top_side = 0
+3:4/0/terrains_peering_bit/top_right_corner = 0
+4:4/0 = 0
+4:4/0/terrain_set = 0
+4:4/0/terrain = 0
+4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:4/0/terrains_peering_bit/right_side = 0
+4:4/0/terrains_peering_bit/bottom_right_corner = 0
+4:4/0/terrains_peering_bit/bottom_side = 0
+4:4/0/terrains_peering_bit/left_side = 0
+4:4/0/terrains_peering_bit/top_left_corner = 0
+4:4/0/terrains_peering_bit/top_side = 0
+4:4/0/terrains_peering_bit/top_right_corner = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+12:4/0 = 0
+13:4/0 = 0
+14:4/0 = 0
+0:5/0 = 0
+0:5/0/terrain_set = 0
+0:5/0/terrain = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:5/0/terrains_peering_bit/right_side = 0
+0:5/0/terrains_peering_bit/bottom_right_corner = 0
+0:5/0/terrains_peering_bit/bottom_side = 0
+0:5/0/terrains_peering_bit/top_side = 0
+0:5/0/terrains_peering_bit/top_right_corner = 0
+1:5/0 = 0
+1:5/0/terrain_set = 0
+1:5/0/terrain = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:5/0/terrains_peering_bit/right_side = 0
+1:5/0/terrains_peering_bit/bottom_right_corner = 0
+1:5/0/terrains_peering_bit/bottom_side = 0
+1:5/0/terrains_peering_bit/bottom_left_corner = 0
+1:5/0/terrains_peering_bit/left_side = 0
+1:5/0/terrains_peering_bit/top_left_corner = 0
+1:5/0/terrains_peering_bit/top_side = 0
+1:5/0/terrains_peering_bit/top_right_corner = 0
+2:5/0 = 0
+2:5/0/terrain_set = 0
+2:5/0/terrain = 0
+2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:5/0/terrains_peering_bit/bottom_side = 0
+2:5/0/terrains_peering_bit/bottom_left_corner = 0
+2:5/0/terrains_peering_bit/left_side = 0
+2:5/0/terrains_peering_bit/top_left_corner = 0
+2:5/0/terrains_peering_bit/top_side = 0
+3:5/0 = 0
+3:5/0/terrain_set = 0
+3:5/0/terrain = 0
+3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:5/0/terrains_peering_bit/right_side = 0
+3:5/0/terrains_peering_bit/bottom_right_corner = 0
+3:5/0/terrains_peering_bit/bottom_side = 0
+3:5/0/terrains_peering_bit/bottom_left_corner = 0
+3:5/0/terrains_peering_bit/left_side = 0
+3:5/0/terrains_peering_bit/top_left_corner = 0
+3:5/0/terrains_peering_bit/top_side = 0
+4:5/0 = 0
+4:5/0/terrain_set = 0
+4:5/0/terrain = 0
+4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:5/0/terrains_peering_bit/right_side = 0
+4:5/0/terrains_peering_bit/bottom_right_corner = 0
+4:5/0/terrains_peering_bit/bottom_side = 0
+4:5/0/terrains_peering_bit/bottom_left_corner = 0
+4:5/0/terrains_peering_bit/left_side = 0
+4:5/0/terrains_peering_bit/top_side = 0
+4:5/0/terrains_peering_bit/top_right_corner = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+0:6/0 = 0
+0:6/0/terrain_set = 0
+0:6/0/terrain = 0
+0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:6/0/terrains_peering_bit/right_side = 0
+0:6/0/terrains_peering_bit/top_side = 0
+0:6/0/terrains_peering_bit/top_right_corner = 0
+1:6/0 = 0
+1:6/0/terrain_set = 0
+1:6/0/terrain = 0
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:6/0/terrains_peering_bit/right_side = 0
+1:6/0/terrains_peering_bit/left_side = 0
+1:6/0/terrains_peering_bit/top_left_corner = 0
+1:6/0/terrains_peering_bit/top_side = 0
+1:6/0/terrains_peering_bit/top_right_corner = 0
+2:6/0 = 0
+2:6/0/terrain_set = 0
+2:6/0/terrain = 0
+2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:6/0/terrains_peering_bit/left_side = 0
+2:6/0/terrains_peering_bit/top_left_corner = 0
+2:6/0/terrains_peering_bit/top_side = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+12:6/0 = 0
+13:6/0 = 0
+14:6/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_a3f0g"]
+physics_layer_0/collision_layer = 1
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Bordes"
+terrain_set_0/terrain_0/color = Color(0.721079, 0.0118191, 0.190944, 1)
+sources/0 = SubResource("TileSetAtlasSource_jnmnn")
+
+[node name="PantallaJuego" type="Node2D"]
+script = ExtResource("1_dfdb8")
+
+[node name="Fondo" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AABHACcAAAADAAMAAABHACYAAAADAAEAAABHACUAAAADAAEAAABHACQAAAADAAEAAABHACMAAAADAAEAAABHACIAAAADAAEAAABHACEAAAADAAEAAABHACAAAAADAAEAAABHAB8AAAADAAEAAABHAB4AAAADAAIAAABHAB0AAAADAAEAAABHABwAAAADAAEAAABHABsAAAADAAEAAABHABoAAAADAAIAAABHABkAAAADAAIAAABHABgAAAADAAEAAABHABcAAAADAAEAAABHABYAAAADAAIAAABHABUAAAADAAIAAABHABQAAAADAAEAAABHABMAAAADAAEAAABHABIAAAADAAIAAABHABEAAAADAAEAAABHABAAAAADAAIAAABHAA8AAAADAAIAAABHAA4AAAADAAIAAABHAA0AAAADAAIAAABHAAwAAAADAAEAAABHAAsAAAADAAIAAABHAAoAAAADAAEAAABHAAkAAAADAAIAAABHAAgAAAADAAEAAABHAAcAAAADAAEAAABHAAYAAAADAAEAAABHAAUAAAADAAIAAABHAAQAAAADAAIAAABHAAMAAAADAAEAAABHAAIAAAADAAIAAABHAAEAAAADAAIAAABHAAAAAAADAAAAAABGACcAAAABAAMAAABGACYAAAABAAEAAABGACUAAAABAAIAAABGACQAAAABAAEAAABGACMAAAABAAIAAABGACIAAAACAAEAAABGACEAAAACAAIAAABGACAAAAACAAIAAABGAB8AAAABAAIAAABGAB4AAAABAAIAAABGAB0AAAACAAIAAABGABwAAAABAAIAAABGABsAAAACAAEAAABGABoAAAABAAIAAABGABkAAAABAAIAAABGABgAAAABAAIAAABGABcAAAACAAIAAABGABYAAAABAAIAAABGABUAAAABAAEAAABGABQAAAACAAIAAABGABMAAAABAAEAAABGABIAAAABAAEAAABGABEAAAACAAIAAABGABAAAAACAAIAAABGAA8AAAABAAEAAABGAA4AAAACAAEAAABGAA0AAAACAAEAAABGAAwAAAABAAIAAABGAAsAAAABAAEAAABGAAoAAAABAAIAAABGAAkAAAABAAIAAABGAAgAAAACAAEAAABGAAcAAAACAAIAAABGAAYAAAABAAEAAABGAAUAAAACAAEAAABGAAQAAAABAAIAAABGAAMAAAACAAEAAABGAAIAAAABAAIAAABGAAEAAAABAAIAAABGAAAAAAABAAAAAABFACcAAAABAAMAAABFACYAAAACAAIAAABFACUAAAACAAEAAABFACQAAAABAAIAAABFACMAAAABAAEAAABFACIAAAABAAEAAABFACEAAAACAAEAAABFACAAAAABAAEAAABFAB8AAAABAAIAAABFAB4AAAACAAIAAABFAB0AAAABAAIAAABFABwAAAACAAEAAABFABsAAAACAAIAAABFABoAAAABAAEAAABFABkAAAABAAIAAABFABgAAAABAAIAAABFABcAAAABAAIAAABFABYAAAACAAEAAABFABUAAAACAAIAAABFABQAAAACAAEAAABFABMAAAACAAIAAABFABIAAAABAAEAAABFABEAAAABAAEAAABFABAAAAABAAEAAABFAA8AAAACAAEAAABFAA4AAAABAAEAAABFAA0AAAABAAEAAABFAAwAAAABAAIAAABFAAsAAAACAAEAAABFAAoAAAABAAEAAABFAAkAAAACAAEAAABFAAgAAAACAAIAAABFAAcAAAABAAEAAABFAAYAAAABAAEAAABFAAUAAAACAAIAAABFAAQAAAACAAEAAABFAAMAAAABAAEAAABFAAIAAAABAAEAAABFAAEAAAABAAEAAABFAAAAAAACAAAAAABEACcAAAABAAMAAABEACYAAAABAAIAAABEACUAAAABAAEAAABEACQAAAACAAIAAABEACMAAAACAAEAAABEACIAAAACAAEAAABEACEAAAABAAIAAABEACAAAAABAAIAAABEAB8AAAACAAEAAABEAB4AAAACAAIAAABEAB0AAAABAAIAAABEABwAAAABAAEAAABEABsAAAACAAEAAABEABoAAAACAAEAAABEABkAAAACAAEAAABEABgAAAABAAEAAABEABcAAAACAAEAAABEABYAAAACAAIAAABEABUAAAACAAEAAABEABQAAAACAAEAAABEABMAAAACAAIAAABEABIAAAACAAIAAABEABEAAAABAAIAAABEABAAAAABAAEAAABEAA8AAAACAAIAAABEAA4AAAABAAEAAABEAA0AAAABAAIAAABEAAwAAAABAAEAAABEAAsAAAABAAIAAABEAAoAAAACAAIAAABEAAkAAAABAAIAAABEAAgAAAABAAIAAABEAAcAAAABAAIAAABEAAYAAAACAAIAAABEAAUAAAABAAIAAABEAAQAAAACAAEAAABEAAMAAAABAAIAAABEAAIAAAABAAIAAABEAAEAAAABAAEAAABEAAAAAAABAAAAAABDACcAAAACAAMAAABDACYAAAABAAEAAABDACUAAAABAAEAAABDACQAAAACAAIAAABDACMAAAABAAIAAABDACIAAAABAAIAAABDACEAAAABAAEAAABDACAAAAACAAEAAABDAB8AAAACAAIAAABDAB4AAAACAAEAAABDAB0AAAACAAIAAABDABwAAAACAAEAAABDABsAAAABAAEAAABDABoAAAACAAIAAABDABkAAAABAAIAAABDABgAAAABAAIAAABDABcAAAABAAEAAABDABYAAAACAAIAAABDABUAAAACAAIAAABDABQAAAABAAEAAABDABMAAAACAAEAAABDABIAAAABAAIAAABDABEAAAABAAEAAABDABAAAAABAAIAAABDAA8AAAABAAIAAABDAA4AAAABAAIAAABDAA0AAAACAAIAAABDAAwAAAABAAIAAABDAAsAAAABAAEAAABDAAoAAAABAAEAAABDAAkAAAACAAEAAABDAAgAAAABAAEAAABDAAcAAAACAAEAAABDAAYAAAACAAEAAABDAAUAAAABAAIAAABDAAQAAAACAAIAAABDAAMAAAACAAEAAABDAAIAAAABAAEAAABDAAEAAAABAAEAAABDAAAAAAACAAAAAABCACcAAAABAAMAAABCACYAAAACAAIAAABCACUAAAABAAIAAABCACQAAAABAAEAAABCACMAAAACAAIAAABCACIAAAABAAEAAABCACEAAAACAAIAAABCACAAAAACAAEAAABCAB8AAAABAAIAAABCAB4AAAABAAIAAABCAB0AAAABAAEAAABCABwAAAACAAEAAABCABsAAAACAAIAAABCABoAAAABAAEAAABCABkAAAACAAEAAABCABgAAAACAAEAAABCABcAAAABAAEAAABCABYAAAACAAIAAABCABUAAAACAAEAAABCABQAAAABAAIAAABCABMAAAACAAIAAABCABIAAAACAAEAAABCABEAAAACAAEAAABCABAAAAABAAEAAABCAA8AAAABAAEAAABCAA4AAAABAAIAAABCAA0AAAACAAIAAABCAAwAAAACAAEAAABCAAsAAAACAAIAAABCAAoAAAABAAIAAABCAAkAAAABAAIAAABCAAgAAAABAAEAAABCAAcAAAACAAIAAABCAAYAAAABAAEAAABCAAUAAAACAAIAAABCAAQAAAACAAEAAABCAAMAAAACAAIAAABCAAIAAAACAAIAAABCAAEAAAACAAIAAABCAAAAAAABAAAAAABBACcAAAACAAMAAABBACYAAAABAAEAAABBACUAAAACAAEAAABBACQAAAACAAEAAABBACMAAAABAAIAAABBACIAAAABAAIAAABBACEAAAACAAIAAABBACAAAAACAAEAAABBAB8AAAACAAEAAABBAB4AAAACAAIAAABBAB0AAAACAAEAAABBABwAAAACAAEAAABBABsAAAACAAIAAABBABoAAAABAAIAAABBABkAAAACAAIAAABBABgAAAABAAIAAABBABcAAAABAAIAAABBABYAAAACAAIAAABBABUAAAABAAIAAABBABQAAAABAAEAAABBABMAAAABAAIAAABBABIAAAABAAEAAABBABEAAAABAAIAAABBABAAAAACAAEAAABBAA8AAAACAAEAAABBAA4AAAABAAIAAABBAA0AAAABAAEAAABBAAwAAAACAAIAAABBAAsAAAABAAEAAABBAAoAAAABAAEAAABBAAkAAAACAAEAAABBAAgAAAABAAEAAABBAAcAAAACAAIAAABBAAYAAAACAAEAAABBAAUAAAABAAIAAABBAAQAAAACAAEAAABBAAMAAAABAAIAAABBAAIAAAACAAIAAABBAAEAAAACAAIAAABBAAAAAAABAAAAAABAACcAAAABAAMAAABAACYAAAACAAIAAABAACUAAAACAAIAAABAACQAAAACAAIAAABAACMAAAABAAIAAABAACIAAAACAAEAAABAACEAAAACAAEAAABAACAAAAABAAEAAABAAB8AAAABAAEAAABAAB4AAAACAAEAAABAAB0AAAABAAEAAABAABwAAAABAAEAAABAABsAAAACAAIAAABAABoAAAACAAEAAABAABkAAAABAAIAAABAABgAAAACAAEAAABAABcAAAABAAIAAABAABYAAAABAAIAAABAABUAAAABAAIAAABAABQAAAACAAIAAABAABMAAAABAAEAAABAABIAAAACAAIAAABAABEAAAACAAIAAABAABAAAAACAAIAAABAAA8AAAACAAEAAABAAA4AAAABAAEAAABAAA0AAAABAAEAAABAAAwAAAABAAEAAABAAAsAAAABAAEAAABAAAoAAAACAAIAAABAAAkAAAABAAIAAABAAAgAAAACAAEAAABAAAcAAAABAAIAAABAAAYAAAACAAIAAABAAAUAAAABAAEAAABAAAQAAAACAAIAAABAAAMAAAABAAEAAABAAAIAAAABAAEAAABAAAEAAAABAAIAAABAAAAAAAABAAAAAAA/ACcAAAABAAMAAAA/ACYAAAABAAEAAAA/ACUAAAACAAIAAAA/ACQAAAABAAIAAAA/ACMAAAACAAIAAAA/ACIAAAACAAEAAAA/ACEAAAABAAEAAAA/ACAAAAABAAIAAAA/AB8AAAACAAIAAAA/AB4AAAACAAIAAAA/AB0AAAACAAIAAAA/ABwAAAABAAIAAAA/ABsAAAABAAEAAAA/ABoAAAACAAEAAAA/ABkAAAACAAEAAAA/ABgAAAABAAIAAAA/ABcAAAABAAEAAAA/ABYAAAACAAIAAAA/ABUAAAACAAIAAAA/ABQAAAABAAIAAAA/ABMAAAACAAEAAAA/ABIAAAACAAIAAAA/ABEAAAABAAEAAAA/ABAAAAABAAEAAAA/AA8AAAACAAEAAAA/AA4AAAACAAIAAAA/AA0AAAACAAEAAAA/AAwAAAABAAIAAAA/AAsAAAACAAIAAAA/AAoAAAABAAEAAAA/AAkAAAABAAEAAAA/AAgAAAABAAIAAAA/AAcAAAACAAEAAAA/AAYAAAACAAEAAAA/AAUAAAACAAIAAAA/AAQAAAABAAIAAAA/AAMAAAABAAIAAAA/AAIAAAACAAIAAAA/AAEAAAACAAIAAAA/AAAAAAABAAAAAAA+ACcAAAACAAMAAAA+ACYAAAACAAIAAAA+ACUAAAACAAEAAAA+ACQAAAACAAIAAAA+ACMAAAACAAEAAAA+ACIAAAACAAEAAAA+ACEAAAACAAIAAAA+ACAAAAACAAEAAAA+AB8AAAABAAIAAAA+AB4AAAACAAIAAAA+AB0AAAABAAIAAAA+ABwAAAABAAIAAAA+ABsAAAABAAEAAAA+ABoAAAABAAEAAAA+ABkAAAABAAEAAAA+ABgAAAABAAIAAAA+ABcAAAABAAEAAAA+ABYAAAABAAIAAAA+ABUAAAABAAIAAAA+ABQAAAABAAEAAAA+ABMAAAACAAEAAAA+ABIAAAABAAIAAAA+ABEAAAABAAEAAAA+ABAAAAABAAEAAAA+AA8AAAACAAEAAAA+AA4AAAABAAIAAAA+AA0AAAABAAIAAAA+AAwAAAABAAIAAAA+AAsAAAABAAIAAAA+AAoAAAABAAEAAAA+AAkAAAABAAIAAAA+AAgAAAABAAIAAAA+AAcAAAABAAEAAAA+AAYAAAACAAEAAAA+AAUAAAABAAIAAAA+AAQAAAACAAEAAAA+AAMAAAACAAIAAAA+AAIAAAABAAEAAAA+AAEAAAABAAEAAAA+AAAAAAABAAAAAAA9ACcAAAACAAMAAAA9ACYAAAACAAEAAAA9ACUAAAACAAIAAAA9ACQAAAABAAIAAAA9ACMAAAACAAIAAAA9ACIAAAACAAIAAAA9ACEAAAACAAIAAAA9ACAAAAABAAEAAAA9AB8AAAABAAIAAAA9AB4AAAACAAEAAAA9AB0AAAABAAIAAAA9ABwAAAACAAEAAAA9ABsAAAABAAEAAAA9ABoAAAACAAIAAAA9ABkAAAABAAIAAAA9ABgAAAABAAIAAAA9ABcAAAACAAIAAAA9ABYAAAACAAIAAAA9ABUAAAACAAEAAAA9ABQAAAABAAIAAAA9ABMAAAACAAEAAAA9ABIAAAABAAIAAAA9ABEAAAACAAEAAAA9ABAAAAABAAIAAAA9AA8AAAACAAEAAAA9AA4AAAACAAIAAAA9AA0AAAABAAEAAAA9AAwAAAACAAEAAAA9AAsAAAACAAEAAAA9AAoAAAABAAIAAAA9AAkAAAACAAIAAAA9AAgAAAACAAEAAAA9AAcAAAACAAEAAAA9AAYAAAABAAEAAAA9AAUAAAABAAEAAAA9AAQAAAACAAIAAAA9AAMAAAABAAEAAAA9AAIAAAACAAIAAAA9AAEAAAABAAEAAAA9AAAAAAACAAAAAAA8ACcAAAABAAMAAAA8ACYAAAACAAIAAAA8ACUAAAABAAIAAAA8ACQAAAACAAEAAAA8ACMAAAACAAEAAAA8ACIAAAACAAIAAAA8ACEAAAACAAIAAAA8ACAAAAABAAEAAAA8AB8AAAACAAIAAAA8AB4AAAACAAIAAAA8AB0AAAACAAIAAAA8ABwAAAABAAIAAAA8ABsAAAABAAEAAAA8ABoAAAABAAIAAAA8ABkAAAACAAIAAAA8ABgAAAABAAEAAAA8ABcAAAACAAEAAAA8ABYAAAABAAEAAAA8ABUAAAACAAEAAAA8ABQAAAABAAIAAAA8ABMAAAACAAIAAAA8ABIAAAABAAIAAAA8ABEAAAACAAIAAAA8ABAAAAABAAEAAAA8AA8AAAACAAIAAAA8AA4AAAABAAIAAAA8AA0AAAABAAEAAAA8AAwAAAACAAEAAAA8AAsAAAABAAEAAAA8AAoAAAACAAEAAAA8AAkAAAACAAIAAAA8AAgAAAACAAEAAAA8AAcAAAABAAIAAAA8AAYAAAABAAIAAAA8AAUAAAACAAIAAAA8AAQAAAACAAIAAAA8AAMAAAACAAEAAAA8AAIAAAABAAIAAAA8AAEAAAABAAIAAAA8AAAAAAABAAAAAAA7ACcAAAACAAMAAAA7ACYAAAACAAIAAAA7ACUAAAABAAIAAAA7ACQAAAACAAIAAAA7ACMAAAABAAEAAAA7ACIAAAACAAIAAAA7ACEAAAABAAIAAAA7ACAAAAABAAIAAAA7AB8AAAABAAIAAAA7AB4AAAACAAEAAAA7AB0AAAACAAEAAAA7ABwAAAABAAIAAAA7ABsAAAACAAIAAAA7ABoAAAACAAIAAAA7ABkAAAACAAEAAAA7ABgAAAACAAEAAAA7ABcAAAACAAEAAAA7ABYAAAACAAEAAAA7ABUAAAACAAIAAAA7ABQAAAABAAIAAAA7ABMAAAACAAEAAAA7ABIAAAACAAIAAAA7ABEAAAABAAEAAAA7ABAAAAACAAIAAAA7AA8AAAABAAEAAAA7AA4AAAACAAIAAAA7AA0AAAACAAEAAAA7AAwAAAACAAIAAAA7AAsAAAACAAIAAAA7AAoAAAACAAIAAAA7AAkAAAABAAEAAAA7AAgAAAABAAEAAAA7AAcAAAACAAEAAAA7AAYAAAACAAIAAAA7AAUAAAACAAEAAAA7AAQAAAACAAIAAAA7AAMAAAACAAEAAAA7AAIAAAABAAEAAAA7AAEAAAABAAIAAAA7AAAAAAABAAAAAAA6ACcAAAABAAMAAAA6ACYAAAACAAEAAAA6ACUAAAACAAEAAAA6ACQAAAACAAEAAAA6ACMAAAABAAEAAAA6ACIAAAABAAIAAAA6ACEAAAACAAIAAAA6ACAAAAACAAIAAAA6AB8AAAACAAEAAAA6AB4AAAACAAIAAAA6AB0AAAABAAEAAAA6ABwAAAABAAEAAAA6ABsAAAACAAEAAAA6ABoAAAACAAEAAAA6ABkAAAABAAIAAAA6ABgAAAACAAEAAAA6ABcAAAACAAEAAAA6ABYAAAACAAEAAAA6ABUAAAABAAEAAAA6ABQAAAACAAEAAAA6ABMAAAACAAEAAAA6ABIAAAABAAEAAAA6ABEAAAACAAEAAAA6ABAAAAACAAEAAAA6AA8AAAACAAEAAAA6AA4AAAABAAIAAAA6AA0AAAABAAEAAAA6AAwAAAABAAEAAAA6AAsAAAACAAIAAAA6AAoAAAACAAIAAAA6AAkAAAABAAIAAAA6AAgAAAABAAIAAAA6AAcAAAABAAIAAAA6AAYAAAABAAEAAAA6AAUAAAACAAEAAAA6AAQAAAACAAEAAAA6AAMAAAACAAIAAAA6AAIAAAABAAIAAAA6AAEAAAACAAIAAAA6AAAAAAACAAAAAAA5ACcAAAABAAMAAAA5ACYAAAABAAIAAAA5ACUAAAABAAEAAAA5ACQAAAABAAEAAAA5ACMAAAABAAEAAAA5ACIAAAABAAEAAAA5ACEAAAACAAIAAAA5ACAAAAABAAEAAAA5AB8AAAACAAEAAAA5AB4AAAACAAIAAAA5AB0AAAABAAIAAAA5ABwAAAACAAEAAAA5ABsAAAABAAEAAAA5ABoAAAABAAEAAAA5ABkAAAABAAEAAAA5ABgAAAACAAIAAAA5ABcAAAABAAEAAAA5ABYAAAABAAIAAAA5ABUAAAABAAIAAAA5ABQAAAACAAEAAAA5ABMAAAABAAEAAAA5ABIAAAABAAEAAAA5ABEAAAABAAEAAAA5ABAAAAACAAEAAAA5AA8AAAABAAEAAAA5AA4AAAABAAEAAAA5AA0AAAACAAIAAAA5AAwAAAACAAEAAAA5AAsAAAABAAEAAAA5AAoAAAABAAIAAAA5AAkAAAACAAEAAAA5AAgAAAACAAEAAAA5AAcAAAACAAEAAAA5AAYAAAACAAEAAAA5AAUAAAABAAIAAAA5AAQAAAABAAIAAAA5AAMAAAACAAIAAAA5AAIAAAACAAIAAAA5AAEAAAACAAIAAAA5AAAAAAACAAAAAAA4ACcAAAACAAMAAAA4ACYAAAACAAIAAAA4ACUAAAABAAIAAAA4ACQAAAABAAIAAAA4ACMAAAACAAIAAAA4ACIAAAACAAIAAAA4ACEAAAACAAEAAAA4ACAAAAABAAIAAAA4AB8AAAABAAIAAAA4AB4AAAABAAIAAAA4AB0AAAABAAIAAAA4ABwAAAACAAEAAAA4ABsAAAABAAIAAAA4ABoAAAACAAIAAAA4ABkAAAABAAEAAAA4ABgAAAABAAIAAAA4ABcAAAABAAIAAAA4ABYAAAACAAIAAAA4ABUAAAACAAIAAAA4ABQAAAABAAEAAAA4ABMAAAABAAIAAAA4ABIAAAABAAEAAAA4ABEAAAABAAEAAAA4ABAAAAABAAIAAAA4AA8AAAABAAEAAAA4AA4AAAACAAIAAAA4AA0AAAACAAEAAAA4AAwAAAABAAIAAAA4AAsAAAACAAIAAAA4AAoAAAABAAIAAAA4AAkAAAABAAIAAAA4AAgAAAACAAEAAAA4AAcAAAABAAEAAAA4AAYAAAACAAEAAAA4AAUAAAABAAIAAAA4AAQAAAABAAIAAAA4AAMAAAABAAIAAAA4AAIAAAACAAEAAAA4AAEAAAABAAEAAAA4AAAAAAACAAAAAAA3ACcAAAACAAMAAAA3ACYAAAABAAIAAAA3ACUAAAABAAEAAAA3ACQAAAABAAIAAAA3ACMAAAACAAIAAAA3ACIAAAACAAEAAAA3ACEAAAABAAEAAAA3ACAAAAABAAEAAAA3AB8AAAACAAIAAAA3AB4AAAACAAIAAAA3AB0AAAACAAIAAAA3ABwAAAABAAIAAAA3ABsAAAACAAIAAAA3ABoAAAABAAEAAAA3ABkAAAABAAIAAAA3ABgAAAABAAEAAAA3ABcAAAACAAIAAAA3ABYAAAACAAIAAAA3ABUAAAABAAIAAAA3ABQAAAABAAIAAAA3ABMAAAACAAIAAAA3ABIAAAACAAEAAAA3ABEAAAACAAIAAAA3ABAAAAACAAEAAAA3AA8AAAACAAIAAAA3AA4AAAABAAEAAAA3AA0AAAABAAIAAAA3AAwAAAACAAIAAAA3AAsAAAABAAIAAAA3AAoAAAACAAEAAAA3AAkAAAACAAEAAAA3AAgAAAACAAEAAAA3AAcAAAACAAEAAAA3AAYAAAACAAIAAAA3AAUAAAABAAIAAAA3AAQAAAABAAIAAAA3AAMAAAACAAIAAAA3AAIAAAABAAIAAAA3AAEAAAACAAEAAAA3AAAAAAACAAAAAAA2ACcAAAABAAMAAAA2ACYAAAABAAEAAAA2ACUAAAACAAEAAAA2ACQAAAACAAIAAAA2ACMAAAACAAIAAAA2ACIAAAACAAIAAAA2ACEAAAACAAIAAAA2ACAAAAACAAIAAAA2AB8AAAACAAEAAAA2AB4AAAABAAIAAAA2AB0AAAABAAIAAAA2ABwAAAACAAIAAAA2ABsAAAACAAIAAAA2ABoAAAABAAEAAAA2ABkAAAACAAIAAAA2ABgAAAABAAEAAAA2ABcAAAABAAEAAAA2ABYAAAABAAIAAAA2ABUAAAACAAEAAAA2ABQAAAABAAEAAAA2ABMAAAABAAEAAAA2ABIAAAABAAEAAAA2ABEAAAACAAEAAAA2ABAAAAABAAEAAAA2AA8AAAACAAIAAAA2AA4AAAABAAEAAAA2AA0AAAABAAEAAAA2AAwAAAACAAEAAAA2AAsAAAABAAEAAAA2AAoAAAABAAEAAAA2AAkAAAABAAEAAAA2AAgAAAABAAEAAAA2AAcAAAACAAEAAAA2AAYAAAABAAEAAAA2AAUAAAACAAEAAAA2AAQAAAACAAEAAAA2AAMAAAABAAEAAAA2AAIAAAACAAEAAAA2AAEAAAACAAEAAAA2AAAAAAABAAAAAAA1ACcAAAACAAMAAAA1ACYAAAABAAIAAAA1ACUAAAABAAEAAAA1ACQAAAABAAIAAAA1ACMAAAABAAEAAAA1ACIAAAACAAIAAAA1ACEAAAACAAIAAAA1ACAAAAABAAIAAAA1AB8AAAABAAIAAAA1AB4AAAACAAEAAAA1AB0AAAABAAIAAAA1ABwAAAABAAEAAAA1ABsAAAACAAEAAAA1ABoAAAABAAEAAAA1ABkAAAACAAEAAAA1ABgAAAABAAEAAAA1ABcAAAACAAIAAAA1ABYAAAABAAEAAAA1ABUAAAABAAEAAAA1ABQAAAABAAEAAAA1ABMAAAACAAIAAAA1ABIAAAACAAIAAAA1ABEAAAABAAIAAAA1ABAAAAABAAIAAAA1AA8AAAABAAIAAAA1AA4AAAACAAEAAAA1AA0AAAABAAEAAAA1AAwAAAACAAIAAAA1AAsAAAACAAEAAAA1AAoAAAACAAIAAAA1AAkAAAABAAIAAAA1AAgAAAACAAIAAAA1AAcAAAACAAEAAAA1AAYAAAABAAIAAAA1AAUAAAABAAIAAAA1AAQAAAACAAIAAAA1AAMAAAACAAIAAAA1AAIAAAABAAEAAAA1AAEAAAACAAIAAAA1AAAAAAACAAAAAAA0ACcAAAACAAMAAAA0ACYAAAABAAEAAAA0ACUAAAABAAEAAAA0ACQAAAACAAIAAAA0ACMAAAABAAEAAAA0ACIAAAABAAEAAAA0ACEAAAABAAEAAAA0ACAAAAABAAIAAAA0AB8AAAACAAEAAAA0AB4AAAABAAEAAAA0AB0AAAABAAEAAAA0ABwAAAACAAEAAAA0ABsAAAACAAEAAAA0ABoAAAACAAIAAAA0ABkAAAABAAEAAAA0ABgAAAABAAIAAAA0ABcAAAACAAIAAAA0ABYAAAABAAEAAAA0ABUAAAABAAIAAAA0ABQAAAABAAIAAAA0ABMAAAABAAEAAAA0ABIAAAABAAEAAAA0ABEAAAABAAEAAAA0ABAAAAABAAIAAAA0AA8AAAABAAIAAAA0AA4AAAABAAEAAAA0AA0AAAACAAIAAAA0AAwAAAACAAEAAAA0AAsAAAACAAIAAAA0AAoAAAABAAEAAAA0AAkAAAACAAIAAAA0AAgAAAABAAIAAAA0AAcAAAACAAIAAAA0AAYAAAACAAEAAAA0AAUAAAACAAEAAAA0AAQAAAACAAIAAAA0AAMAAAABAAIAAAA0AAIAAAABAAEAAAA0AAEAAAACAAIAAAA0AAAAAAABAAAAAAAzACcAAAACAAMAAAAzACYAAAABAAIAAAAzACUAAAACAAEAAAAzACQAAAACAAIAAAAzACMAAAACAAEAAAAzACIAAAACAAEAAAAzACEAAAABAAIAAAAzACAAAAACAAIAAAAzAB8AAAABAAIAAAAzAB4AAAACAAEAAAAzAB0AAAACAAEAAAAzABwAAAACAAIAAAAzABsAAAABAAEAAAAzABoAAAABAAIAAAAzABkAAAABAAIAAAAzABgAAAABAAIAAAAzABcAAAACAAEAAAAzABYAAAACAAEAAAAzABUAAAABAAIAAAAzABQAAAACAAIAAAAzABMAAAABAAIAAAAzABIAAAABAAEAAAAzABEAAAABAAEAAAAzABAAAAACAAIAAAAzAA8AAAACAAIAAAAzAA4AAAACAAEAAAAzAA0AAAACAAEAAAAzAAwAAAABAAIAAAAzAAsAAAABAAEAAAAzAAoAAAACAAEAAAAzAAkAAAACAAIAAAAzAAgAAAABAAIAAAAzAAcAAAABAAEAAAAzAAYAAAACAAEAAAAzAAUAAAABAAIAAAAzAAQAAAABAAEAAAAzAAMAAAACAAIAAAAzAAIAAAABAAIAAAAzAAEAAAABAAIAAAAzAAAAAAACAAAAAAAyACcAAAACAAMAAAAyACYAAAACAAEAAAAyACUAAAABAAIAAAAyACQAAAACAAEAAAAyACMAAAABAAIAAAAyACIAAAACAAEAAAAyACEAAAABAAEAAAAyACAAAAABAAIAAAAyAB8AAAABAAEAAAAyAB4AAAACAAIAAAAyAB0AAAACAAIAAAAyABwAAAABAAIAAAAyABsAAAACAAEAAAAyABoAAAABAAEAAAAyABkAAAABAAIAAAAyABgAAAABAAIAAAAyABcAAAACAAIAAAAyABYAAAABAAIAAAAyABUAAAACAAEAAAAyABQAAAACAAEAAAAyABMAAAACAAIAAAAyABIAAAABAAEAAAAyABEAAAABAAIAAAAyABAAAAACAAIAAAAyAA8AAAABAAIAAAAyAA4AAAACAAEAAAAyAA0AAAACAAIAAAAyAAwAAAACAAIAAAAyAAsAAAABAAEAAAAyAAoAAAABAAEAAAAyAAkAAAABAAIAAAAyAAgAAAABAAIAAAAyAAcAAAABAAIAAAAyAAYAAAABAAEAAAAyAAUAAAACAAEAAAAyAAQAAAACAAIAAAAyAAMAAAACAAIAAAAyAAIAAAACAAEAAAAyAAEAAAACAAIAAAAyAAAAAAACAAAAAAAxACcAAAABAAMAAAAxACYAAAACAAIAAAAxACUAAAACAAEAAAAxACQAAAACAAIAAAAxACMAAAABAAEAAAAxACIAAAABAAEAAAAxACEAAAACAAIAAAAxACAAAAACAAIAAAAxAB8AAAACAAEAAAAxAB4AAAACAAEAAAAxAB0AAAACAAIAAAAxABwAAAABAAIAAAAxABsAAAACAAEAAAAxABoAAAABAAEAAAAxABkAAAABAAIAAAAxABgAAAACAAIAAAAxABcAAAABAAEAAAAxABYAAAACAAEAAAAxABUAAAACAAEAAAAxABQAAAACAAEAAAAxABMAAAABAAIAAAAxABIAAAABAAIAAAAxABEAAAABAAEAAAAxABAAAAACAAIAAAAxAA8AAAABAAIAAAAxAA4AAAABAAIAAAAxAA0AAAACAAEAAAAxAAwAAAABAAEAAAAxAAsAAAABAAEAAAAxAAoAAAACAAEAAAAxAAkAAAACAAEAAAAxAAgAAAABAAEAAAAxAAcAAAABAAIAAAAxAAYAAAABAAEAAAAxAAUAAAACAAEAAAAxAAQAAAABAAIAAAAxAAMAAAACAAEAAAAxAAIAAAACAAEAAAAxAAEAAAACAAEAAAAxAAAAAAABAAAAAAAwACcAAAACAAMAAAAwACYAAAABAAIAAAAwACUAAAABAAEAAAAwACQAAAACAAIAAAAwACMAAAACAAIAAAAwACIAAAABAAEAAAAwACEAAAABAAEAAAAwACAAAAACAAEAAAAwAB8AAAACAAIAAAAwAB4AAAACAAEAAAAwAB0AAAACAAEAAAAwABwAAAABAAIAAAAwABsAAAACAAEAAAAwABoAAAACAAEAAAAwABkAAAABAAIAAAAwABgAAAACAAEAAAAwABcAAAABAAIAAAAwABYAAAACAAEAAAAwABUAAAABAAIAAAAwABQAAAABAAEAAAAwABMAAAABAAEAAAAwABIAAAABAAIAAAAwABEAAAABAAIAAAAwABAAAAABAAEAAAAwAA8AAAABAAIAAAAwAA4AAAACAAEAAAAwAA0AAAABAAIAAAAwAAwAAAACAAEAAAAwAAsAAAACAAEAAAAwAAoAAAACAAEAAAAwAAkAAAABAAIAAAAwAAgAAAACAAIAAAAwAAcAAAABAAIAAAAwAAYAAAACAAIAAAAwAAUAAAABAAIAAAAwAAQAAAABAAIAAAAwAAMAAAACAAIAAAAwAAIAAAACAAIAAAAwAAEAAAACAAIAAAAwAAAAAAABAAAAAAAvACcAAAABAAMAAAAvACYAAAABAAEAAAAvACUAAAABAAEAAAAvACQAAAACAAEAAAAvACMAAAABAAEAAAAvACIAAAABAAIAAAAvACEAAAABAAIAAAAvACAAAAABAAEAAAAvAB8AAAABAAIAAAAvAB4AAAACAAEAAAAvAB0AAAABAAEAAAAvABwAAAABAAEAAAAvABsAAAABAAIAAAAvABoAAAABAAIAAAAvABkAAAACAAIAAAAvABgAAAACAAIAAAAvABcAAAACAAEAAAAvABYAAAABAAEAAAAvABUAAAABAAEAAAAvABQAAAABAAIAAAAvABMAAAABAAEAAAAvABIAAAACAAEAAAAvABEAAAABAAIAAAAvABAAAAABAAEAAAAvAA8AAAACAAEAAAAvAA4AAAACAAIAAAAvAA0AAAABAAIAAAAvAAwAAAABAAIAAAAvAAsAAAACAAIAAAAvAAoAAAACAAIAAAAvAAkAAAACAAIAAAAvAAgAAAABAAIAAAAvAAcAAAACAAIAAAAvAAYAAAACAAEAAAAvAAUAAAACAAIAAAAvAAQAAAACAAEAAAAvAAMAAAACAAIAAAAvAAIAAAACAAEAAAAvAAEAAAABAAEAAAAvAAAAAAACAAAAAAAuACcAAAACAAMAAAAuACYAAAACAAEAAAAuACUAAAACAAIAAAAuACQAAAABAAIAAAAuACMAAAACAAEAAAAuACIAAAABAAEAAAAuACEAAAACAAIAAAAuACAAAAACAAEAAAAuAB8AAAACAAEAAAAuAB4AAAABAAIAAAAuAB0AAAACAAIAAAAuABwAAAACAAEAAAAuABsAAAABAAEAAAAuABoAAAACAAEAAAAuABkAAAACAAIAAAAuABgAAAACAAEAAAAuABcAAAACAAIAAAAuABYAAAACAAIAAAAuABUAAAABAAEAAAAuABQAAAACAAEAAAAuABMAAAACAAIAAAAuABIAAAABAAEAAAAuABEAAAACAAEAAAAuABAAAAACAAEAAAAuAA8AAAACAAEAAAAuAA4AAAABAAIAAAAuAA0AAAABAAIAAAAuAAwAAAABAAEAAAAuAAsAAAACAAIAAAAuAAoAAAABAAIAAAAuAAkAAAABAAIAAAAuAAgAAAACAAIAAAAuAAcAAAABAAIAAAAuAAYAAAABAAEAAAAuAAUAAAABAAEAAAAuAAQAAAACAAIAAAAuAAMAAAACAAIAAAAuAAIAAAABAAEAAAAuAAEAAAABAAEAAAAuAAAAAAABAAAAAAAtACcAAAABAAMAAAAtACYAAAACAAEAAAAtACUAAAABAAIAAAAtACQAAAABAAIAAAAtACMAAAACAAEAAAAtACIAAAACAAIAAAAtACEAAAACAAIAAAAtACAAAAABAAEAAAAtAB8AAAACAAIAAAAtAB4AAAACAAIAAAAtAB0AAAACAAIAAAAtABwAAAABAAIAAAAtABsAAAABAAIAAAAtABoAAAACAAIAAAAtABkAAAABAAEAAAAtABgAAAACAAIAAAAtABcAAAACAAEAAAAtABYAAAACAAEAAAAtABUAAAABAAEAAAAtABQAAAABAAIAAAAtABMAAAABAAIAAAAtABIAAAACAAEAAAAtABEAAAABAAIAAAAtABAAAAABAAEAAAAtAA8AAAACAAEAAAAtAA4AAAABAAIAAAAtAA0AAAACAAIAAAAtAAwAAAACAAEAAAAtAAsAAAACAAIAAAAtAAoAAAABAAIAAAAtAAkAAAABAAIAAAAtAAgAAAABAAIAAAAtAAcAAAACAAEAAAAtAAYAAAABAAEAAAAtAAUAAAACAAEAAAAtAAQAAAACAAIAAAAtAAMAAAACAAIAAAAtAAIAAAACAAIAAAAtAAEAAAACAAEAAAAtAAAAAAACAAAAAAAsACcAAAACAAMAAAAsACYAAAABAAIAAAAsACUAAAACAAEAAAAsACQAAAABAAIAAAAsACMAAAABAAIAAAAsACIAAAABAAIAAAAsACEAAAACAAEAAAAsACAAAAABAAIAAAAsAB8AAAABAAIAAAAsAB4AAAACAAEAAAAsAB0AAAACAAEAAAAsABwAAAABAAIAAAAsABsAAAACAAIAAAAsABoAAAACAAIAAAAsABkAAAABAAIAAAAsABgAAAABAAIAAAAsABcAAAACAAIAAAAsABYAAAACAAIAAAAsABUAAAABAAIAAAAsABQAAAACAAEAAAAsABMAAAACAAIAAAAsABIAAAACAAIAAAAsABEAAAABAAEAAAAsABAAAAABAAIAAAAsAA8AAAABAAEAAAAsAA4AAAACAAEAAAAsAA0AAAABAAIAAAAsAAwAAAACAAIAAAAsAAsAAAACAAIAAAAsAAoAAAACAAIAAAAsAAkAAAABAAEAAAAsAAgAAAACAAEAAAAsAAcAAAACAAEAAAAsAAYAAAABAAEAAAAsAAUAAAABAAEAAAAsAAQAAAACAAEAAAAsAAMAAAACAAEAAAAsAAIAAAABAAIAAAAsAAEAAAABAAIAAAAsAAAAAAACAAAAAAArACcAAAABAAMAAAArACYAAAACAAIAAAArACUAAAACAAEAAAArACQAAAABAAIAAAArACMAAAACAAIAAAArACIAAAACAAIAAAArACEAAAACAAEAAAArACAAAAABAAIAAAArAB8AAAACAAIAAAArAB4AAAABAAEAAAArAB0AAAACAAIAAAArABwAAAACAAEAAAArABsAAAABAAIAAAArABoAAAABAAIAAAArABkAAAACAAIAAAArABgAAAACAAEAAAArABcAAAACAAIAAAArABYAAAABAAIAAAArABUAAAACAAEAAAArABQAAAACAAEAAAArABMAAAABAAEAAAArABIAAAACAAEAAAArABEAAAABAAEAAAArABAAAAACAAIAAAArAA8AAAABAAIAAAArAA4AAAACAAEAAAArAA0AAAABAAEAAAArAAwAAAABAAEAAAArAAsAAAACAAIAAAArAAoAAAACAAEAAAArAAkAAAACAAIAAAArAAgAAAABAAIAAAArAAcAAAABAAEAAAArAAYAAAACAAIAAAArAAUAAAACAAIAAAArAAQAAAACAAEAAAArAAMAAAACAAIAAAArAAIAAAABAAEAAAArAAEAAAABAAIAAAArAAAAAAABAAAAAAAqACcAAAACAAMAAAAqACYAAAABAAIAAAAqACUAAAABAAEAAAAqACQAAAABAAEAAAAqACMAAAABAAEAAAAqACIAAAACAAEAAAAqACEAAAACAAEAAAAqACAAAAACAAIAAAAqAB8AAAACAAIAAAAqAB4AAAACAAIAAAAqAB0AAAABAAIAAAAqABwAAAABAAIAAAAqABsAAAACAAIAAAAqABoAAAABAAEAAAAqABkAAAACAAEAAAAqABgAAAACAAEAAAAqABcAAAABAAEAAAAqABYAAAACAAIAAAAqABUAAAABAAIAAAAqABQAAAACAAEAAAAqABMAAAABAAIAAAAqABIAAAACAAEAAAAqABEAAAABAAIAAAAqABAAAAACAAIAAAAqAA8AAAABAAIAAAAqAA4AAAACAAEAAAAqAA0AAAABAAIAAAAqAAwAAAACAAEAAAAqAAsAAAACAAEAAAAqAAoAAAABAAEAAAAqAAkAAAABAAIAAAAqAAgAAAABAAIAAAAqAAcAAAABAAEAAAAqAAYAAAACAAIAAAAqAAUAAAABAAEAAAAqAAQAAAABAAIAAAAqAAMAAAABAAIAAAAqAAIAAAACAAEAAAAqAAEAAAACAAIAAAAqAAAAAAABAAAAAAApACcAAAABAAMAAAApACYAAAABAAEAAAApACUAAAABAAEAAAApACQAAAABAAEAAAApACMAAAACAAIAAAApACIAAAACAAEAAAApACEAAAACAAEAAAApACAAAAABAAIAAAApAB8AAAABAAIAAAApAB4AAAACAAIAAAApAB0AAAACAAEAAAApABwAAAABAAIAAAApABsAAAACAAIAAAApABoAAAACAAIAAAApABkAAAABAAEAAAApABgAAAABAAEAAAApABcAAAACAAEAAAApABYAAAABAAIAAAApABUAAAACAAIAAAApABQAAAACAAIAAAApABMAAAACAAEAAAApABIAAAABAAIAAAApABEAAAACAAEAAAApABAAAAACAAEAAAApAA8AAAABAAEAAAApAA4AAAACAAIAAAApAA0AAAACAAIAAAApAAwAAAACAAIAAAApAAsAAAABAAIAAAApAAoAAAABAAEAAAApAAkAAAACAAIAAAApAAgAAAACAAIAAAApAAcAAAABAAEAAAApAAYAAAACAAIAAAApAAUAAAACAAEAAAApAAQAAAACAAIAAAApAAMAAAABAAIAAAApAAIAAAACAAIAAAApAAEAAAABAAEAAAApAAAAAAACAAAAAAAoACcAAAACAAMAAAAoACYAAAABAAIAAAAoACUAAAABAAIAAAAoACQAAAABAAEAAAAoACMAAAABAAEAAAAoACIAAAABAAEAAAAoACEAAAACAAIAAAAoACAAAAACAAEAAAAoAB8AAAABAAEAAAAoAB4AAAABAAEAAAAoAB0AAAABAAIAAAAoABwAAAABAAEAAAAoABsAAAACAAEAAAAoABoAAAABAAIAAAAoABkAAAABAAEAAAAoABgAAAACAAEAAAAoABcAAAACAAIAAAAoABYAAAABAAIAAAAoABUAAAACAAEAAAAoABQAAAABAAEAAAAoABMAAAACAAIAAAAoABIAAAACAAIAAAAoABEAAAABAAEAAAAoABAAAAABAAIAAAAoAA8AAAACAAEAAAAoAA4AAAABAAIAAAAoAA0AAAACAAIAAAAoAAwAAAABAAIAAAAoAAsAAAABAAIAAAAoAAoAAAABAAEAAAAoAAkAAAABAAIAAAAoAAgAAAACAAEAAAAoAAcAAAABAAIAAAAoAAYAAAABAAIAAAAoAAUAAAACAAEAAAAoAAQAAAACAAEAAAAoAAMAAAACAAEAAAAoAAIAAAACAAIAAAAoAAEAAAACAAIAAAAoAAAAAAACAAAAAAAnACcAAAACAAMAAAAnACYAAAACAAIAAAAnACUAAAACAAIAAAAnACQAAAABAAEAAAAnACMAAAABAAEAAAAnACIAAAABAAEAAAAnACEAAAACAAIAAAAnACAAAAACAAIAAAAnAB8AAAABAAEAAAAnAB4AAAACAAIAAAAnAB0AAAACAAEAAAAnABwAAAABAAIAAAAnABsAAAABAAIAAAAnABoAAAACAAIAAAAnABkAAAABAAEAAAAnABgAAAACAAIAAAAnABcAAAABAAEAAAAnABYAAAABAAIAAAAnABUAAAACAAIAAAAnABQAAAABAAEAAAAnABMAAAACAAEAAAAnABIAAAACAAEAAAAnABEAAAACAAIAAAAnABAAAAACAAIAAAAnAA8AAAABAAEAAAAnAA4AAAACAAIAAAAnAA0AAAABAAEAAAAnAAwAAAABAAEAAAAnAAsAAAACAAIAAAAnAAoAAAACAAEAAAAnAAkAAAACAAIAAAAnAAgAAAACAAIAAAAnAAcAAAACAAEAAAAnAAYAAAACAAIAAAAnAAUAAAACAAIAAAAnAAQAAAACAAEAAAAnAAMAAAABAAEAAAAnAAIAAAABAAIAAAAnAAEAAAACAAIAAAAnAAAAAAABAAAAAAAmACcAAAACAAMAAAAmACYAAAACAAEAAAAmACUAAAACAAEAAAAmACQAAAABAAIAAAAmACMAAAABAAEAAAAmACIAAAACAAIAAAAmACEAAAACAAIAAAAmACAAAAABAAEAAAAmAB8AAAACAAEAAAAmAB4AAAACAAEAAAAmAB0AAAACAAIAAAAmABwAAAABAAIAAAAmABsAAAACAAIAAAAmABoAAAACAAEAAAAmABkAAAACAAEAAAAmABgAAAABAAIAAAAmABcAAAACAAEAAAAmABYAAAACAAIAAAAmABUAAAACAAEAAAAmABQAAAACAAEAAAAmABMAAAACAAEAAAAmABIAAAACAAEAAAAmABEAAAACAAEAAAAmABAAAAABAAEAAAAmAA8AAAABAAIAAAAmAA4AAAABAAIAAAAmAA0AAAABAAIAAAAmAAwAAAABAAIAAAAmAAsAAAACAAIAAAAmAAoAAAACAAIAAAAmAAkAAAACAAEAAAAmAAgAAAABAAIAAAAmAAcAAAABAAEAAAAmAAYAAAABAAEAAAAmAAUAAAACAAEAAAAmAAQAAAABAAIAAAAmAAMAAAABAAIAAAAmAAIAAAACAAIAAAAmAAEAAAABAAEAAAAmAAAAAAACAAAAAAAlACcAAAACAAMAAAAlACYAAAABAAIAAAAlACUAAAACAAIAAAAlACQAAAACAAIAAAAlACMAAAACAAEAAAAlACIAAAACAAIAAAAlACEAAAACAAIAAAAlACAAAAABAAEAAAAlAB8AAAACAAEAAAAlAB4AAAACAAEAAAAlAB0AAAABAAIAAAAlABwAAAABAAEAAAAlABsAAAABAAIAAAAlABoAAAACAAEAAAAlABkAAAABAAIAAAAlABgAAAACAAIAAAAlABcAAAABAAEAAAAlABYAAAABAAIAAAAlABUAAAABAAIAAAAlABQAAAACAAIAAAAlABMAAAABAAEAAAAlABIAAAACAAEAAAAlABEAAAABAAIAAAAlABAAAAABAAEAAAAlAA8AAAACAAEAAAAlAA4AAAABAAIAAAAlAA0AAAACAAIAAAAlAAwAAAABAAIAAAAlAAsAAAACAAIAAAAlAAoAAAACAAIAAAAlAAkAAAACAAIAAAAlAAgAAAACAAIAAAAlAAcAAAABAAEAAAAlAAYAAAABAAEAAAAlAAUAAAABAAEAAAAlAAQAAAACAAEAAAAlAAMAAAABAAIAAAAlAAIAAAACAAEAAAAlAAEAAAABAAIAAAAlAAAAAAACAAAAAAAkACcAAAABAAMAAAAkACYAAAABAAEAAAAkACUAAAABAAIAAAAkACQAAAACAAEAAAAkACMAAAACAAEAAAAkACIAAAACAAEAAAAkACEAAAABAAEAAAAkACAAAAABAAIAAAAkAB8AAAABAAIAAAAkAB4AAAACAAEAAAAkAB0AAAABAAEAAAAkABwAAAACAAIAAAAkABsAAAACAAEAAAAkABoAAAABAAEAAAAkABkAAAABAAIAAAAkABgAAAACAAEAAAAkABcAAAABAAEAAAAkABYAAAACAAIAAAAkABUAAAABAAIAAAAkABQAAAACAAEAAAAkABMAAAACAAIAAAAkABIAAAABAAEAAAAkABEAAAACAAIAAAAkABAAAAACAAEAAAAkAA8AAAABAAEAAAAkAA4AAAACAAIAAAAkAA0AAAABAAEAAAAkAAwAAAACAAEAAAAkAAsAAAABAAEAAAAkAAoAAAABAAIAAAAkAAkAAAACAAIAAAAkAAgAAAABAAIAAAAkAAcAAAABAAIAAAAkAAYAAAACAAEAAAAkAAUAAAABAAIAAAAkAAQAAAABAAEAAAAkAAMAAAABAAEAAAAkAAIAAAABAAIAAAAkAAEAAAABAAIAAAAkAAAAAAABAAAAAAAjACcAAAABAAMAAAAjACYAAAACAAEAAAAjACUAAAACAAEAAAAjACQAAAABAAIAAAAjACMAAAABAAIAAAAjACIAAAACAAIAAAAjACEAAAABAAEAAAAjACAAAAABAAIAAAAjAB8AAAACAAEAAAAjAB4AAAABAAIAAAAjAB0AAAABAAIAAAAjABwAAAABAAEAAAAjABsAAAACAAIAAAAjABoAAAACAAEAAAAjABkAAAABAAEAAAAjABgAAAACAAEAAAAjABcAAAACAAEAAAAjABYAAAACAAEAAAAjABUAAAABAAIAAAAjABQAAAABAAIAAAAjABMAAAACAAIAAAAjABIAAAABAAIAAAAjABEAAAACAAIAAAAjABAAAAACAAEAAAAjAA8AAAACAAEAAAAjAA4AAAABAAIAAAAjAA0AAAABAAIAAAAjAAwAAAABAAEAAAAjAAsAAAABAAIAAAAjAAoAAAACAAEAAAAjAAkAAAABAAEAAAAjAAgAAAACAAEAAAAjAAcAAAABAAEAAAAjAAYAAAACAAIAAAAjAAUAAAACAAEAAAAjAAQAAAACAAEAAAAjAAMAAAABAAIAAAAjAAIAAAACAAIAAAAjAAEAAAACAAIAAAAjAAAAAAACAAAAAAAiACcAAAACAAMAAAAiACYAAAABAAIAAAAiACUAAAABAAEAAAAiACQAAAACAAIAAAAiACMAAAACAAEAAAAiACIAAAABAAIAAAAiACEAAAACAAEAAAAiACAAAAABAAIAAAAiAB8AAAACAAEAAAAiAB4AAAACAAEAAAAiAB0AAAACAAIAAAAiABwAAAABAAIAAAAiABsAAAACAAEAAAAiABoAAAACAAEAAAAiABkAAAACAAEAAAAiABgAAAACAAIAAAAiABcAAAABAAIAAAAiABYAAAABAAEAAAAiABUAAAACAAIAAAAiABQAAAABAAEAAAAiABMAAAACAAIAAAAiABIAAAABAAIAAAAiABEAAAACAAIAAAAiABAAAAACAAEAAAAiAA8AAAABAAIAAAAiAA4AAAACAAIAAAAiAA0AAAABAAIAAAAiAAwAAAABAAIAAAAiAAsAAAABAAIAAAAiAAoAAAACAAIAAAAiAAkAAAABAAEAAAAiAAgAAAABAAIAAAAiAAcAAAABAAEAAAAiAAYAAAABAAIAAAAiAAUAAAACAAIAAAAiAAQAAAABAAEAAAAiAAMAAAABAAIAAAAiAAIAAAABAAEAAAAiAAEAAAACAAIAAAAiAAAAAAABAAAAAAAhACcAAAACAAMAAAAhACYAAAACAAEAAAAhACUAAAACAAIAAAAhACQAAAABAAEAAAAhACMAAAABAAIAAAAhACIAAAABAAIAAAAhACEAAAABAAIAAAAhACAAAAACAAIAAAAhAB8AAAABAAIAAAAhAB4AAAACAAIAAAAhAB0AAAABAAEAAAAhABwAAAABAAEAAAAhABsAAAACAAEAAAAhABoAAAABAAEAAAAhABkAAAACAAEAAAAhABgAAAACAAIAAAAhABcAAAABAAEAAAAhABYAAAABAAIAAAAhABUAAAABAAIAAAAhABQAAAACAAEAAAAhABMAAAABAAEAAAAhABIAAAACAAIAAAAhABEAAAABAAIAAAAhABAAAAACAAIAAAAhAA8AAAACAAIAAAAhAA4AAAACAAIAAAAhAA0AAAABAAEAAAAhAAwAAAACAAIAAAAhAAsAAAABAAIAAAAhAAoAAAACAAIAAAAhAAkAAAACAAEAAAAhAAgAAAACAAEAAAAhAAcAAAACAAEAAAAhAAYAAAABAAIAAAAhAAUAAAABAAIAAAAhAAQAAAACAAIAAAAhAAMAAAABAAIAAAAhAAIAAAACAAIAAAAhAAEAAAACAAEAAAAhAAAAAAABAAAAAAAgACcAAAABAAMAAAAgACYAAAABAAEAAAAgACUAAAABAAEAAAAgACQAAAABAAIAAAAgACMAAAABAAEAAAAgACIAAAACAAEAAAAgACEAAAABAAIAAAAgACAAAAACAAEAAAAgAB8AAAABAAIAAAAgAB4AAAABAAIAAAAgAB0AAAACAAEAAAAgABwAAAABAAEAAAAgABsAAAACAAIAAAAgABoAAAACAAEAAAAgABkAAAABAAEAAAAgABgAAAABAAEAAAAgABcAAAACAAIAAAAgABYAAAABAAIAAAAgABUAAAABAAIAAAAgABQAAAACAAEAAAAgABMAAAABAAIAAAAgABIAAAACAAIAAAAgABEAAAABAAIAAAAgABAAAAABAAIAAAAgAA8AAAABAAIAAAAgAA4AAAACAAIAAAAgAA0AAAACAAIAAAAgAAwAAAACAAEAAAAgAAsAAAACAAEAAAAgAAoAAAACAAEAAAAgAAkAAAACAAEAAAAgAAgAAAACAAEAAAAgAAcAAAACAAIAAAAgAAYAAAABAAIAAAAgAAUAAAABAAIAAAAgAAQAAAACAAIAAAAgAAMAAAACAAEAAAAgAAIAAAABAAIAAAAgAAEAAAABAAEAAAAgAAAAAAACAAAAAAAfACcAAAABAAMAAAAfACYAAAACAAEAAAAfACUAAAACAAIAAAAfACQAAAACAAIAAAAfACMAAAACAAEAAAAfACIAAAACAAEAAAAfACEAAAACAAEAAAAfACAAAAACAAIAAAAfAB8AAAACAAEAAAAfAB4AAAABAAIAAAAfAB0AAAABAAEAAAAfABwAAAACAAIAAAAfABsAAAACAAIAAAAfABoAAAABAAIAAAAfABkAAAACAAEAAAAfABgAAAACAAEAAAAfABcAAAACAAEAAAAfABYAAAACAAEAAAAfABUAAAACAAEAAAAfABQAAAACAAEAAAAfABMAAAABAAEAAAAfABIAAAACAAIAAAAfABEAAAACAAIAAAAfABAAAAABAAIAAAAfAA8AAAACAAEAAAAfAA4AAAABAAIAAAAfAA0AAAABAAEAAAAfAAwAAAABAAIAAAAfAAsAAAACAAEAAAAfAAoAAAACAAEAAAAfAAkAAAACAAEAAAAfAAgAAAACAAEAAAAfAAcAAAACAAEAAAAfAAYAAAACAAEAAAAfAAUAAAACAAIAAAAfAAQAAAACAAIAAAAfAAMAAAABAAEAAAAfAAIAAAACAAEAAAAfAAEAAAACAAIAAAAfAAAAAAABAAAAAAAeACcAAAACAAMAAAAeACYAAAACAAEAAAAeACUAAAABAAIAAAAeACQAAAACAAEAAAAeACMAAAACAAIAAAAeACIAAAACAAEAAAAeACEAAAACAAEAAAAeACAAAAABAAEAAAAeAB8AAAACAAEAAAAeAB4AAAACAAIAAAAeAB0AAAABAAIAAAAeABwAAAACAAEAAAAeABsAAAABAAEAAAAeABoAAAACAAEAAAAeABkAAAACAAEAAAAeABgAAAABAAIAAAAeABcAAAABAAEAAAAeABYAAAABAAIAAAAeABUAAAACAAEAAAAeABQAAAABAAEAAAAeABMAAAABAAEAAAAeABIAAAABAAIAAAAeABEAAAACAAEAAAAeABAAAAACAAEAAAAeAA8AAAABAAEAAAAeAA4AAAACAAEAAAAeAA0AAAACAAIAAAAeAAwAAAABAAIAAAAeAAsAAAACAAIAAAAeAAoAAAACAAEAAAAeAAkAAAACAAIAAAAeAAgAAAACAAIAAAAeAAcAAAACAAIAAAAeAAYAAAABAAEAAAAeAAUAAAACAAIAAAAeAAQAAAACAAEAAAAeAAMAAAACAAEAAAAeAAIAAAABAAEAAAAeAAEAAAACAAEAAAAeAAAAAAACAAAAAAAdACcAAAABAAMAAAAdACYAAAACAAIAAAAdACUAAAACAAEAAAAdACQAAAACAAEAAAAdACMAAAACAAEAAAAdACIAAAACAAIAAAAdACEAAAABAAEAAAAdACAAAAABAAIAAAAdAB8AAAACAAIAAAAdAB4AAAACAAEAAAAdAB0AAAACAAEAAAAdABwAAAABAAIAAAAdABsAAAACAAIAAAAdABoAAAABAAIAAAAdABkAAAABAAEAAAAdABgAAAABAAIAAAAdABcAAAABAAEAAAAdABYAAAACAAIAAAAdABUAAAACAAEAAAAdABQAAAABAAIAAAAdABMAAAACAAIAAAAdABIAAAACAAIAAAAdABEAAAACAAIAAAAdABAAAAACAAIAAAAdAA8AAAABAAIAAAAdAA4AAAABAAIAAAAdAA0AAAABAAIAAAAdAAwAAAABAAIAAAAdAAsAAAACAAEAAAAdAAoAAAABAAIAAAAdAAkAAAABAAEAAAAdAAgAAAACAAEAAAAdAAcAAAACAAEAAAAdAAYAAAACAAIAAAAdAAUAAAACAAEAAAAdAAQAAAABAAIAAAAdAAMAAAABAAEAAAAdAAIAAAABAAIAAAAdAAEAAAACAAIAAAAdAAAAAAABAAAAAAAcACcAAAACAAMAAAAcACYAAAACAAIAAAAcACUAAAACAAEAAAAcACQAAAABAAEAAAAcACMAAAABAAIAAAAcACIAAAABAAIAAAAcACEAAAACAAIAAAAcACAAAAACAAEAAAAcAB8AAAABAAIAAAAcAB4AAAABAAIAAAAcAB0AAAACAAEAAAAcABwAAAACAAEAAAAcABsAAAACAAIAAAAcABoAAAABAAIAAAAcABkAAAABAAEAAAAcABgAAAABAAIAAAAcABcAAAACAAIAAAAcABYAAAACAAIAAAAcABUAAAACAAEAAAAcABQAAAABAAIAAAAcABMAAAACAAEAAAAcABIAAAABAAEAAAAcABEAAAACAAEAAAAcABAAAAACAAIAAAAcAA8AAAABAAEAAAAcAA4AAAACAAIAAAAcAA0AAAABAAIAAAAcAAwAAAACAAIAAAAcAAsAAAABAAIAAAAcAAoAAAACAAIAAAAcAAkAAAACAAIAAAAcAAgAAAABAAIAAAAcAAcAAAABAAEAAAAcAAYAAAACAAIAAAAcAAUAAAACAAEAAAAcAAQAAAACAAIAAAAcAAMAAAABAAEAAAAcAAIAAAACAAIAAAAcAAEAAAABAAEAAAAcAAAAAAACAAAAAAAbACcAAAABAAMAAAAbACYAAAABAAEAAAAbACUAAAACAAIAAAAbACQAAAACAAEAAAAbACMAAAABAAEAAAAbACIAAAABAAIAAAAbACEAAAACAAIAAAAbACAAAAACAAIAAAAbAB8AAAACAAIAAAAbAB4AAAABAAIAAAAbAB0AAAACAAIAAAAbABwAAAACAAIAAAAbABsAAAABAAEAAAAbABoAAAACAAEAAAAbABkAAAABAAEAAAAbABgAAAACAAIAAAAbABcAAAABAAIAAAAbABYAAAABAAEAAAAbABUAAAACAAIAAAAbABQAAAACAAEAAAAbABMAAAABAAEAAAAbABIAAAACAAEAAAAbABEAAAACAAIAAAAbABAAAAACAAIAAAAbAA8AAAACAAEAAAAbAA4AAAACAAIAAAAbAA0AAAACAAIAAAAbAAwAAAACAAIAAAAbAAsAAAABAAEAAAAbAAoAAAACAAEAAAAbAAkAAAACAAEAAAAbAAgAAAACAAEAAAAbAAcAAAACAAIAAAAbAAYAAAACAAIAAAAbAAUAAAACAAEAAAAbAAQAAAABAAIAAAAbAAMAAAABAAIAAAAbAAIAAAACAAEAAAAbAAEAAAABAAEAAAAbAAAAAAACAAAAAAAaACcAAAABAAMAAAAaACYAAAACAAIAAAAaACUAAAACAAEAAAAaACQAAAABAAIAAAAaACMAAAACAAIAAAAaACIAAAACAAIAAAAaACEAAAABAAEAAAAaACAAAAABAAIAAAAaAB8AAAABAAEAAAAaAB4AAAACAAEAAAAaAB0AAAACAAEAAAAaABwAAAACAAIAAAAaABsAAAABAAEAAAAaABoAAAABAAEAAAAaABkAAAACAAIAAAAaABgAAAABAAIAAAAaABcAAAACAAIAAAAaABYAAAACAAIAAAAaABUAAAABAAEAAAAaABQAAAABAAIAAAAaABMAAAACAAEAAAAaABIAAAACAAEAAAAaABEAAAACAAIAAAAaABAAAAACAAEAAAAaAA8AAAABAAEAAAAaAA4AAAACAAIAAAAaAA0AAAACAAEAAAAaAAwAAAABAAEAAAAaAAsAAAABAAEAAAAaAAoAAAABAAIAAAAaAAkAAAABAAEAAAAaAAgAAAACAAIAAAAaAAcAAAACAAEAAAAaAAYAAAACAAEAAAAaAAUAAAACAAIAAAAaAAQAAAABAAEAAAAaAAMAAAACAAIAAAAaAAIAAAACAAIAAAAaAAEAAAACAAEAAAAaAAAAAAACAAAAAAAZACcAAAABAAMAAAAZACYAAAACAAIAAAAZACUAAAABAAIAAAAZACQAAAACAAIAAAAZACMAAAACAAIAAAAZACIAAAABAAIAAAAZACEAAAABAAIAAAAZACAAAAABAAEAAAAZAB8AAAACAAIAAAAZAB4AAAABAAEAAAAZAB0AAAACAAEAAAAZABwAAAACAAEAAAAZABsAAAABAAIAAAAZABoAAAACAAEAAAAZABkAAAABAAIAAAAZABgAAAABAAIAAAAZABcAAAACAAIAAAAZABYAAAACAAEAAAAZABUAAAABAAEAAAAZABQAAAACAAIAAAAZABMAAAABAAIAAAAZABIAAAACAAIAAAAZABEAAAACAAEAAAAZABAAAAACAAIAAAAZAA8AAAACAAEAAAAZAA4AAAACAAEAAAAZAA0AAAACAAIAAAAZAAwAAAABAAIAAAAZAAsAAAACAAIAAAAZAAoAAAABAAEAAAAZAAkAAAABAAIAAAAZAAgAAAACAAEAAAAZAAcAAAABAAIAAAAZAAYAAAACAAEAAAAZAAUAAAABAAEAAAAZAAQAAAACAAIAAAAZAAMAAAABAAIAAAAZAAIAAAACAAIAAAAZAAEAAAABAAIAAAAZAAAAAAABAAAAAAAYACcAAAACAAMAAAAYACYAAAABAAEAAAAYACUAAAACAAIAAAAYACQAAAABAAEAAAAYACMAAAACAAEAAAAYACIAAAACAAIAAAAYACEAAAABAAEAAAAYACAAAAABAAEAAAAYAB8AAAACAAIAAAAYAB4AAAACAAEAAAAYAB0AAAACAAIAAAAYABwAAAABAAEAAAAYABsAAAACAAEAAAAYABoAAAACAAIAAAAYABkAAAABAAEAAAAYABgAAAABAAIAAAAYABcAAAACAAIAAAAYABYAAAABAAIAAAAYABUAAAABAAEAAAAYABQAAAABAAEAAAAYABMAAAACAAEAAAAYABIAAAACAAEAAAAYABEAAAABAAIAAAAYABAAAAABAAEAAAAYAA8AAAACAAIAAAAYAA4AAAACAAEAAAAYAA0AAAACAAIAAAAYAAwAAAACAAEAAAAYAAsAAAABAAIAAAAYAAoAAAACAAEAAAAYAAkAAAABAAIAAAAYAAgAAAACAAIAAAAYAAcAAAABAAIAAAAYAAYAAAACAAEAAAAYAAUAAAACAAEAAAAYAAQAAAACAAIAAAAYAAMAAAACAAEAAAAYAAIAAAACAAEAAAAYAAEAAAACAAEAAAAYAAAAAAABAAAAAAAXACcAAAABAAMAAAAXACYAAAABAAEAAAAXACUAAAACAAEAAAAXACQAAAACAAEAAAAXACMAAAABAAEAAAAXACIAAAABAAIAAAAXACEAAAABAAEAAAAXACAAAAACAAEAAAAXAB8AAAABAAIAAAAXAB4AAAABAAEAAAAXAB0AAAABAAIAAAAXABwAAAABAAIAAAAXABsAAAACAAIAAAAXABoAAAABAAEAAAAXABkAAAACAAIAAAAXABgAAAACAAIAAAAXABcAAAACAAEAAAAXABYAAAACAAIAAAAXABUAAAACAAEAAAAXABQAAAABAAIAAAAXABMAAAACAAEAAAAXABIAAAABAAIAAAAXABEAAAABAAEAAAAXABAAAAACAAIAAAAXAA8AAAABAAIAAAAXAA4AAAABAAIAAAAXAA0AAAABAAIAAAAXAAwAAAABAAIAAAAXAAsAAAACAAIAAAAXAAoAAAACAAIAAAAXAAkAAAACAAEAAAAXAAgAAAACAAIAAAAXAAcAAAACAAEAAAAXAAYAAAABAAEAAAAXAAUAAAACAAEAAAAXAAQAAAABAAIAAAAXAAMAAAABAAIAAAAXAAIAAAABAAEAAAAXAAEAAAABAAIAAAAXAAAAAAACAAAAAAAWACcAAAACAAMAAAAWACYAAAABAAEAAAAWACUAAAABAAIAAAAWACQAAAABAAEAAAAWACMAAAABAAEAAAAWACIAAAACAAEAAAAWACEAAAABAAIAAAAWACAAAAACAAIAAAAWAB8AAAACAAEAAAAWAB4AAAABAAIAAAAWAB0AAAABAAIAAAAWABwAAAABAAIAAAAWABsAAAACAAIAAAAWABoAAAACAAIAAAAWABkAAAACAAEAAAAWABgAAAABAAIAAAAWABcAAAABAAEAAAAWABYAAAACAAEAAAAWABUAAAABAAEAAAAWABQAAAACAAIAAAAWABMAAAABAAIAAAAWABIAAAABAAIAAAAWABEAAAABAAIAAAAWABAAAAACAAEAAAAWAA8AAAABAAEAAAAWAA4AAAABAAIAAAAWAA0AAAABAAIAAAAWAAwAAAACAAEAAAAWAAsAAAABAAEAAAAWAAoAAAABAAIAAAAWAAkAAAABAAEAAAAWAAgAAAACAAEAAAAWAAcAAAACAAEAAAAWAAYAAAABAAIAAAAWAAUAAAABAAIAAAAWAAQAAAACAAEAAAAWAAMAAAACAAEAAAAWAAIAAAABAAIAAAAWAAEAAAACAAEAAAAWAAAAAAACAAAAAAAVACcAAAABAAMAAAAVACYAAAACAAEAAAAVACUAAAABAAEAAAAVACQAAAABAAIAAAAVACMAAAACAAIAAAAVACIAAAABAAIAAAAVACEAAAACAAEAAAAVACAAAAABAAIAAAAVAB8AAAACAAIAAAAVAB4AAAABAAIAAAAVAB0AAAABAAEAAAAVABwAAAACAAEAAAAVABsAAAABAAIAAAAVABoAAAACAAIAAAAVABkAAAACAAIAAAAVABgAAAACAAIAAAAVABcAAAACAAEAAAAVABYAAAACAAIAAAAVABUAAAACAAIAAAAVABQAAAABAAIAAAAVABMAAAABAAEAAAAVABIAAAACAAEAAAAVABEAAAACAAIAAAAVABAAAAABAAIAAAAVAA8AAAACAAIAAAAVAA4AAAACAAEAAAAVAA0AAAACAAIAAAAVAAwAAAACAAEAAAAVAAsAAAACAAEAAAAVAAoAAAACAAIAAAAVAAkAAAABAAIAAAAVAAgAAAACAAIAAAAVAAcAAAABAAIAAAAVAAYAAAACAAIAAAAVAAUAAAACAAIAAAAVAAQAAAABAAIAAAAVAAMAAAABAAEAAAAVAAIAAAABAAIAAAAVAAEAAAABAAEAAAAVAAAAAAACAAAAAAAUACcAAAABAAMAAAAUACYAAAACAAIAAAAUACUAAAACAAIAAAAUACQAAAACAAIAAAAUACMAAAACAAIAAAAUACIAAAACAAEAAAAUACEAAAACAAEAAAAUACAAAAACAAIAAAAUAB8AAAACAAEAAAAUAB4AAAACAAIAAAAUAB0AAAACAAEAAAAUABwAAAABAAEAAAAUABsAAAACAAEAAAAUABoAAAABAAIAAAAUABkAAAACAAEAAAAUABgAAAABAAEAAAAUABcAAAABAAIAAAAUABYAAAACAAIAAAAUABUAAAABAAEAAAAUABQAAAACAAEAAAAUABMAAAABAAIAAAAUABIAAAABAAIAAAAUABEAAAACAAEAAAAUABAAAAACAAIAAAAUAA8AAAACAAIAAAAUAA4AAAABAAIAAAAUAA0AAAABAAIAAAAUAAwAAAACAAIAAAAUAAsAAAACAAEAAAAUAAoAAAACAAEAAAAUAAkAAAABAAIAAAAUAAgAAAACAAEAAAAUAAcAAAABAAIAAAAUAAYAAAABAAIAAAAUAAUAAAACAAIAAAAUAAQAAAACAAEAAAAUAAMAAAACAAEAAAAUAAIAAAACAAIAAAAUAAEAAAABAAIAAAAUAAAAAAACAAAAAAATACcAAAABAAMAAAATACYAAAACAAEAAAATACUAAAACAAEAAAATACQAAAACAAIAAAATACMAAAACAAEAAAATACIAAAACAAIAAAATACEAAAACAAIAAAATACAAAAACAAEAAAATAB8AAAACAAEAAAATAB4AAAACAAEAAAATAB0AAAABAAEAAAATABwAAAACAAEAAAATABsAAAABAAEAAAATABoAAAABAAEAAAATABkAAAABAAIAAAATABgAAAACAAEAAAATABcAAAACAAIAAAATABYAAAABAAIAAAATABUAAAABAAEAAAATABQAAAABAAIAAAATABMAAAABAAIAAAATABIAAAACAAEAAAATABEAAAACAAIAAAATABAAAAABAAEAAAATAA8AAAACAAIAAAATAA4AAAACAAIAAAATAA0AAAACAAIAAAATAAwAAAACAAIAAAATAAsAAAABAAIAAAATAAoAAAABAAIAAAATAAkAAAABAAIAAAATAAgAAAABAAEAAAATAAcAAAABAAIAAAATAAYAAAACAAEAAAATAAUAAAABAAIAAAATAAQAAAABAAEAAAATAAMAAAACAAIAAAATAAIAAAACAAEAAAATAAEAAAABAAEAAAATAAAAAAACAAAAAAASACcAAAACAAMAAAASACYAAAACAAIAAAASACUAAAABAAEAAAASACQAAAACAAEAAAASACMAAAACAAIAAAASACIAAAACAAEAAAASACEAAAACAAEAAAASACAAAAACAAIAAAASAB8AAAABAAEAAAASAB4AAAACAAEAAAASAB0AAAACAAIAAAASABwAAAABAAIAAAASABsAAAABAAEAAAASABoAAAACAAEAAAASABkAAAABAAEAAAASABgAAAACAAIAAAASABcAAAACAAEAAAASABYAAAACAAEAAAASABUAAAABAAEAAAASABQAAAACAAEAAAASABMAAAACAAIAAAASABIAAAACAAIAAAASABEAAAACAAEAAAASABAAAAABAAEAAAASAA8AAAACAAEAAAASAA4AAAABAAEAAAASAA0AAAACAAIAAAASAAwAAAACAAEAAAASAAsAAAABAAIAAAASAAoAAAACAAIAAAASAAkAAAACAAEAAAASAAgAAAABAAEAAAASAAcAAAABAAIAAAASAAYAAAACAAIAAAASAAUAAAACAAEAAAASAAQAAAABAAEAAAASAAMAAAACAAIAAAASAAIAAAACAAEAAAASAAEAAAABAAEAAAASAAAAAAABAAAAAAARACcAAAABAAMAAAARACYAAAABAAEAAAARACUAAAACAAIAAAARACQAAAACAAEAAAARACMAAAACAAIAAAARACIAAAACAAEAAAARACEAAAACAAEAAAARACAAAAACAAIAAAARAB8AAAACAAIAAAARAB4AAAABAAEAAAARAB0AAAABAAIAAAARABwAAAACAAIAAAARABsAAAABAAIAAAARABoAAAACAAIAAAARABkAAAACAAIAAAARABgAAAACAAEAAAARABcAAAABAAIAAAARABYAAAACAAEAAAARABUAAAABAAEAAAARABQAAAABAAIAAAARABMAAAACAAIAAAARABIAAAACAAIAAAARABEAAAACAAIAAAARABAAAAACAAIAAAARAA8AAAABAAEAAAARAA4AAAACAAEAAAARAA0AAAABAAEAAAARAAwAAAACAAEAAAARAAsAAAACAAIAAAARAAoAAAABAAEAAAARAAkAAAABAAEAAAARAAgAAAABAAIAAAARAAcAAAACAAIAAAARAAYAAAABAAIAAAARAAUAAAACAAIAAAARAAQAAAABAAEAAAARAAMAAAABAAEAAAARAAIAAAABAAEAAAARAAEAAAABAAEAAAARAAAAAAABAAAAAAAQACcAAAACAAMAAAAQACYAAAABAAEAAAAQACUAAAABAAIAAAAQACQAAAACAAEAAAAQACMAAAABAAEAAAAQACIAAAABAAIAAAAQACEAAAACAAEAAAAQACAAAAABAAEAAAAQAB8AAAABAAEAAAAQAB4AAAABAAIAAAAQAB0AAAACAAIAAAAQABwAAAACAAEAAAAQABsAAAACAAIAAAAQABoAAAABAAEAAAAQABkAAAACAAIAAAAQABgAAAACAAIAAAAQABcAAAACAAEAAAAQABYAAAABAAEAAAAQABUAAAABAAIAAAAQABQAAAACAAEAAAAQABMAAAACAAEAAAAQABIAAAABAAEAAAAQABEAAAABAAIAAAAQABAAAAACAAEAAAAQAA8AAAABAAIAAAAQAA4AAAABAAIAAAAQAA0AAAACAAEAAAAQAAwAAAABAAIAAAAQAAsAAAABAAEAAAAQAAoAAAABAAEAAAAQAAkAAAABAAIAAAAQAAgAAAABAAIAAAAQAAcAAAABAAEAAAAQAAYAAAACAAEAAAAQAAUAAAABAAIAAAAQAAQAAAACAAEAAAAQAAMAAAACAAIAAAAQAAIAAAACAAEAAAAQAAEAAAACAAIAAAAQAAAAAAACAAAAAAAPACcAAAACAAMAAAAPACYAAAACAAIAAAAPACUAAAABAAIAAAAPACQAAAABAAEAAAAPACMAAAACAAEAAAAPACIAAAABAAIAAAAPACEAAAACAAIAAAAPACAAAAACAAIAAAAPAB8AAAABAAEAAAAPAB4AAAACAAEAAAAPAB0AAAACAAEAAAAPABwAAAACAAEAAAAPABsAAAACAAIAAAAPABoAAAACAAEAAAAPABkAAAABAAEAAAAPABgAAAACAAIAAAAPABcAAAACAAIAAAAPABYAAAACAAEAAAAPABUAAAABAAIAAAAPABQAAAACAAIAAAAPABMAAAABAAIAAAAPABIAAAABAAIAAAAPABEAAAABAAEAAAAPABAAAAACAAEAAAAPAA8AAAABAAIAAAAPAA4AAAABAAIAAAAPAA0AAAABAAIAAAAPAAwAAAABAAEAAAAPAAsAAAABAAIAAAAPAAoAAAABAAEAAAAPAAkAAAACAAEAAAAPAAgAAAABAAIAAAAPAAcAAAACAAIAAAAPAAYAAAACAAIAAAAPAAUAAAABAAIAAAAPAAQAAAABAAIAAAAPAAMAAAABAAEAAAAPAAIAAAACAAEAAAAPAAEAAAACAAIAAAAPAAAAAAABAAAAAAAOACcAAAACAAMAAAAOACYAAAACAAIAAAAOACUAAAACAAIAAAAOACQAAAACAAIAAAAOACMAAAABAAEAAAAOACIAAAACAAIAAAAOACEAAAACAAEAAAAOACAAAAABAAEAAAAOAB8AAAACAAEAAAAOAB4AAAACAAIAAAAOAB0AAAABAAIAAAAOABwAAAACAAIAAAAOABsAAAACAAIAAAAOABoAAAABAAIAAAAOABkAAAACAAEAAAAOABgAAAABAAEAAAAOABcAAAABAAEAAAAOABYAAAABAAEAAAAOABUAAAACAAIAAAAOABQAAAACAAIAAAAOABMAAAABAAEAAAAOABIAAAABAAIAAAAOABEAAAABAAIAAAAOABAAAAACAAEAAAAOAA8AAAACAAEAAAAOAA4AAAACAAIAAAAOAA0AAAABAAEAAAAOAAwAAAABAAEAAAAOAAsAAAACAAIAAAAOAAoAAAACAAEAAAAOAAkAAAACAAIAAAAOAAgAAAABAAEAAAAOAAcAAAACAAIAAAAOAAYAAAABAAIAAAAOAAUAAAABAAEAAAAOAAQAAAACAAIAAAAOAAMAAAACAAIAAAAOAAIAAAABAAIAAAAOAAEAAAACAAIAAAAOAAAAAAABAAAAAAANACcAAAABAAMAAAANACYAAAABAAEAAAANACUAAAACAAEAAAANACQAAAACAAIAAAANACMAAAACAAEAAAANACIAAAACAAEAAAANACEAAAABAAIAAAANACAAAAACAAIAAAANAB8AAAACAAIAAAANAB4AAAABAAIAAAANAB0AAAABAAIAAAANABwAAAACAAIAAAANABsAAAACAAIAAAANABoAAAACAAEAAAANABkAAAABAAEAAAANABgAAAACAAEAAAANABcAAAACAAEAAAANABYAAAACAAIAAAANABUAAAACAAIAAAANABQAAAABAAEAAAANABMAAAABAAEAAAANABIAAAACAAEAAAANABEAAAABAAEAAAANABAAAAABAAEAAAANAA8AAAACAAIAAAANAA4AAAACAAIAAAANAA0AAAABAAIAAAANAAwAAAACAAEAAAANAAsAAAABAAEAAAANAAoAAAABAAEAAAANAAkAAAABAAEAAAANAAgAAAACAAIAAAANAAcAAAABAAIAAAANAAYAAAABAAEAAAANAAUAAAABAAIAAAANAAQAAAACAAEAAAANAAMAAAACAAIAAAANAAIAAAACAAIAAAANAAEAAAACAAIAAAANAAAAAAACAAAAAAAMACcAAAACAAMAAAAMACYAAAACAAEAAAAMACUAAAACAAEAAAAMACQAAAABAAIAAAAMACMAAAACAAIAAAAMACIAAAACAAIAAAAMACEAAAACAAIAAAAMACAAAAABAAIAAAAMAB8AAAACAAEAAAAMAB4AAAACAAIAAAAMAB0AAAABAAIAAAAMABwAAAACAAEAAAAMABsAAAACAAIAAAAMABoAAAABAAEAAAAMABkAAAACAAEAAAAMABgAAAACAAEAAAAMABcAAAABAAIAAAAMABYAAAACAAIAAAAMABUAAAABAAEAAAAMABQAAAACAAEAAAAMABMAAAACAAIAAAAMABIAAAACAAIAAAAMABEAAAACAAIAAAAMABAAAAABAAIAAAAMAA8AAAABAAEAAAAMAA4AAAABAAEAAAAMAA0AAAACAAIAAAAMAAwAAAACAAEAAAAMAAsAAAABAAEAAAAMAAoAAAABAAIAAAAMAAkAAAABAAEAAAAMAAgAAAACAAEAAAAMAAcAAAACAAIAAAAMAAYAAAACAAEAAAAMAAUAAAACAAIAAAAMAAQAAAACAAEAAAAMAAMAAAABAAEAAAAMAAIAAAACAAIAAAAMAAEAAAABAAEAAAAMAAAAAAACAAAAAAALACcAAAACAAMAAAALACYAAAACAAIAAAALACUAAAABAAIAAAALACQAAAABAAEAAAALACMAAAACAAEAAAALACIAAAACAAIAAAALACEAAAABAAIAAAALACAAAAABAAEAAAALAB8AAAACAAIAAAALAB4AAAACAAIAAAALAB0AAAABAAIAAAALABwAAAABAAIAAAALABsAAAABAAIAAAALABoAAAACAAIAAAALABkAAAABAAIAAAALABgAAAACAAIAAAALABcAAAABAAIAAAALABYAAAACAAIAAAALABUAAAACAAEAAAALABQAAAABAAEAAAALABMAAAABAAIAAAALABIAAAABAAIAAAALABEAAAABAAIAAAALABAAAAACAAEAAAALAA8AAAABAAEAAAALAA4AAAABAAEAAAALAA0AAAABAAEAAAALAAwAAAACAAIAAAALAAsAAAABAAIAAAALAAoAAAACAAEAAAALAAkAAAACAAIAAAALAAgAAAABAAEAAAALAAcAAAACAAEAAAALAAYAAAABAAIAAAALAAUAAAABAAIAAAALAAQAAAACAAEAAAALAAMAAAABAAIAAAALAAIAAAACAAIAAAALAAEAAAABAAIAAAALAAAAAAACAAAAAAAKACcAAAACAAMAAAAKACYAAAABAAIAAAAKACUAAAACAAIAAAAKACQAAAABAAIAAAAKACMAAAABAAIAAAAKACIAAAACAAEAAAAKACEAAAABAAIAAAAKACAAAAABAAEAAAAKAB8AAAACAAEAAAAKAB4AAAACAAIAAAAKAB0AAAACAAIAAAAKABwAAAACAAIAAAAKABsAAAABAAIAAAAKABoAAAABAAIAAAAKABkAAAABAAEAAAAKABgAAAACAAEAAAAKABcAAAACAAIAAAAKABYAAAACAAEAAAAKABUAAAACAAIAAAAKABQAAAABAAIAAAAKABMAAAACAAIAAAAKABIAAAACAAEAAAAKABEAAAACAAEAAAAKABAAAAACAAIAAAAKAA8AAAABAAEAAAAKAA4AAAACAAIAAAAKAA0AAAABAAEAAAAKAAwAAAACAAIAAAAKAAsAAAABAAIAAAAKAAoAAAABAAEAAAAKAAkAAAABAAIAAAAKAAgAAAACAAIAAAAKAAcAAAACAAEAAAAKAAYAAAABAAIAAAAKAAUAAAABAAIAAAAKAAQAAAABAAEAAAAKAAMAAAABAAIAAAAKAAIAAAACAAEAAAAKAAEAAAACAAEAAAAKAAAAAAACAAAAAAAJACcAAAABAAMAAAAJACYAAAACAAIAAAAJACUAAAACAAIAAAAJACQAAAABAAIAAAAJACMAAAACAAIAAAAJACIAAAABAAEAAAAJACEAAAABAAEAAAAJACAAAAABAAEAAAAJAB8AAAACAAEAAAAJAB4AAAABAAEAAAAJAB0AAAACAAIAAAAJABwAAAACAAIAAAAJABsAAAABAAIAAAAJABoAAAACAAIAAAAJABkAAAACAAIAAAAJABgAAAACAAIAAAAJABcAAAACAAIAAAAJABYAAAACAAIAAAAJABUAAAABAAIAAAAJABQAAAABAAIAAAAJABMAAAACAAIAAAAJABIAAAABAAIAAAAJABEAAAACAAIAAAAJABAAAAACAAEAAAAJAA8AAAABAAEAAAAJAA4AAAACAAIAAAAJAA0AAAABAAIAAAAJAAwAAAABAAEAAAAJAAsAAAABAAEAAAAJAAoAAAACAAIAAAAJAAkAAAACAAEAAAAJAAgAAAABAAIAAAAJAAcAAAABAAEAAAAJAAYAAAABAAIAAAAJAAUAAAACAAEAAAAJAAQAAAABAAIAAAAJAAMAAAACAAEAAAAJAAIAAAACAAEAAAAJAAEAAAABAAIAAAAJAAAAAAABAAAAAAAIACcAAAACAAMAAAAIACYAAAACAAEAAAAIACUAAAACAAEAAAAIACQAAAABAAIAAAAIACMAAAACAAIAAAAIACIAAAACAAIAAAAIACEAAAACAAEAAAAIACAAAAACAAIAAAAIAB8AAAABAAIAAAAIAB4AAAABAAEAAAAIAB0AAAACAAEAAAAIABwAAAABAAIAAAAIABsAAAABAAIAAAAIABoAAAABAAIAAAAIABkAAAABAAIAAAAIABgAAAACAAIAAAAIABcAAAACAAEAAAAIABYAAAABAAEAAAAIABUAAAABAAEAAAAIABQAAAABAAEAAAAIABMAAAABAAEAAAAIABIAAAACAAEAAAAIABEAAAACAAEAAAAIABAAAAACAAIAAAAIAA8AAAABAAIAAAAIAA4AAAACAAEAAAAIAA0AAAACAAEAAAAIAAwAAAABAAIAAAAIAAsAAAABAAIAAAAIAAoAAAACAAEAAAAIAAkAAAACAAIAAAAIAAgAAAABAAEAAAAIAAcAAAABAAIAAAAIAAYAAAABAAIAAAAIAAUAAAACAAIAAAAIAAQAAAACAAEAAAAIAAMAAAABAAIAAAAIAAIAAAACAAEAAAAIAAEAAAABAAEAAAAIAAAAAAABAAAAAAAHACcAAAACAAMAAAAHACYAAAABAAIAAAAHACUAAAABAAIAAAAHACQAAAACAAEAAAAHACMAAAABAAEAAAAHACIAAAACAAIAAAAHACEAAAACAAEAAAAHACAAAAABAAIAAAAHAB8AAAABAAIAAAAHAB4AAAABAAIAAAAHAB0AAAABAAEAAAAHABwAAAABAAEAAAAHABsAAAACAAEAAAAHABoAAAABAAIAAAAHABkAAAACAAIAAAAHABgAAAACAAIAAAAHABcAAAACAAEAAAAHABYAAAACAAIAAAAHABUAAAACAAEAAAAHABQAAAABAAEAAAAHABMAAAABAAIAAAAHABIAAAABAAEAAAAHABEAAAABAAIAAAAHABAAAAABAAEAAAAHAA8AAAACAAEAAAAHAA4AAAACAAIAAAAHAA0AAAABAAEAAAAHAAwAAAABAAIAAAAHAAsAAAACAAIAAAAHAAoAAAABAAIAAAAHAAkAAAACAAEAAAAHAAgAAAABAAIAAAAHAAcAAAACAAEAAAAHAAYAAAACAAEAAAAHAAUAAAACAAEAAAAHAAQAAAABAAEAAAAHAAMAAAABAAEAAAAHAAIAAAABAAEAAAAHAAEAAAABAAIAAAAHAAAAAAACAAAAAAAGACcAAAABAAMAAAAGACYAAAACAAEAAAAGACUAAAACAAIAAAAGACQAAAACAAIAAAAGACMAAAABAAIAAAAGACIAAAABAAIAAAAGACEAAAABAAIAAAAGACAAAAABAAEAAAAGAB8AAAABAAEAAAAGAB4AAAACAAIAAAAGAB0AAAACAAIAAAAGABwAAAABAAIAAAAGABsAAAABAAIAAAAGABoAAAABAAEAAAAGABkAAAACAAEAAAAGABgAAAACAAEAAAAGABcAAAACAAIAAAAGABYAAAABAAIAAAAGABUAAAACAAIAAAAGABQAAAABAAEAAAAGABMAAAABAAEAAAAGABIAAAACAAIAAAAGABEAAAACAAEAAAAGABAAAAABAAIAAAAGAA8AAAACAAEAAAAGAA4AAAACAAIAAAAGAA0AAAABAAEAAAAGAAwAAAACAAEAAAAGAAsAAAABAAEAAAAGAAoAAAABAAIAAAAGAAkAAAABAAEAAAAGAAgAAAABAAEAAAAGAAcAAAACAAEAAAAGAAYAAAABAAIAAAAGAAUAAAACAAEAAAAGAAQAAAABAAIAAAAGAAMAAAACAAEAAAAGAAIAAAACAAIAAAAGAAEAAAACAAIAAAAGAAAAAAABAAAAAAAFACcAAAABAAMAAAAFACYAAAABAAIAAAAFACUAAAACAAIAAAAFACQAAAABAAEAAAAFACMAAAABAAEAAAAFACIAAAABAAIAAAAFACEAAAACAAEAAAAFACAAAAABAAEAAAAFAB8AAAACAAEAAAAFAB4AAAACAAEAAAAFAB0AAAABAAIAAAAFABwAAAABAAIAAAAFABsAAAACAAIAAAAFABoAAAABAAIAAAAFABkAAAABAAIAAAAFABgAAAABAAEAAAAFABcAAAACAAIAAAAFABYAAAABAAIAAAAFABUAAAACAAEAAAAFABQAAAACAAIAAAAFABMAAAABAAEAAAAFABIAAAACAAIAAAAFABEAAAACAAEAAAAFABAAAAACAAEAAAAFAA8AAAACAAEAAAAFAA4AAAACAAIAAAAFAA0AAAABAAEAAAAFAAwAAAACAAIAAAAFAAsAAAACAAIAAAAFAAoAAAACAAIAAAAFAAkAAAACAAIAAAAFAAgAAAACAAIAAAAFAAcAAAABAAIAAAAFAAYAAAABAAIAAAAFAAUAAAABAAIAAAAFAAQAAAABAAEAAAAFAAMAAAABAAIAAAAFAAIAAAABAAIAAAAFAAEAAAACAAIAAAAFAAAAAAABAAAAAAAEACcAAAACAAMAAAAEACYAAAABAAIAAAAEACUAAAABAAIAAAAEACQAAAACAAIAAAAEACMAAAACAAEAAAAEACIAAAABAAIAAAAEACEAAAABAAEAAAAEACAAAAABAAEAAAAEAB8AAAACAAIAAAAEAB4AAAABAAEAAAAEAB0AAAACAAIAAAAEABwAAAABAAEAAAAEABsAAAABAAIAAAAEABoAAAABAAIAAAAEABkAAAABAAEAAAAEABgAAAABAAEAAAAEABcAAAACAAIAAAAEABYAAAACAAIAAAAEABUAAAACAAIAAAAEABQAAAACAAEAAAAEABMAAAABAAIAAAAEABIAAAACAAIAAAAEABEAAAACAAIAAAAEABAAAAABAAIAAAAEAA8AAAACAAIAAAAEAA4AAAACAAEAAAAEAA0AAAACAAEAAAAEAAwAAAACAAEAAAAEAAsAAAABAAIAAAAEAAoAAAACAAEAAAAEAAkAAAABAAEAAAAEAAgAAAABAAIAAAAEAAcAAAACAAIAAAAEAAYAAAACAAEAAAAEAAUAAAACAAEAAAAEAAQAAAACAAIAAAAEAAMAAAABAAEAAAAEAAIAAAABAAEAAAAEAAEAAAACAAEAAAAEAAAAAAABAAAAAAADACcAAAACAAMAAAADACYAAAACAAIAAAADACUAAAACAAIAAAADACQAAAABAAIAAAADACMAAAACAAIAAAADACIAAAACAAEAAAADACEAAAACAAEAAAADACAAAAABAAIAAAADAB8AAAACAAEAAAADAB4AAAABAAEAAAADAB0AAAABAAIAAAADABwAAAABAAIAAAADABsAAAACAAEAAAADABoAAAABAAEAAAADABkAAAACAAIAAAADABgAAAACAAEAAAADABcAAAABAAIAAAADABYAAAABAAIAAAADABUAAAABAAEAAAADABQAAAABAAEAAAADABMAAAACAAEAAAADABIAAAACAAIAAAADABEAAAACAAEAAAADABAAAAACAAEAAAADAA8AAAACAAIAAAADAA4AAAABAAEAAAADAA0AAAACAAIAAAADAAwAAAACAAEAAAADAAsAAAACAAEAAAADAAoAAAACAAEAAAADAAkAAAABAAIAAAADAAgAAAACAAIAAAADAAcAAAABAAEAAAADAAYAAAABAAIAAAADAAUAAAABAAEAAAADAAQAAAABAAEAAAADAAMAAAACAAEAAAADAAIAAAACAAEAAAADAAEAAAABAAIAAAADAAAAAAACAAAAAAACACcAAAABAAMAAAACACYAAAACAAIAAAACACUAAAACAAIAAAACACQAAAABAAIAAAACACMAAAABAAIAAAACACIAAAACAAIAAAACACEAAAABAAEAAAACACAAAAACAAIAAAACAB8AAAABAAEAAAACAB4AAAABAAEAAAACAB0AAAABAAIAAAACABwAAAABAAEAAAACABsAAAACAAIAAAACABoAAAABAAIAAAACABkAAAABAAIAAAACABgAAAABAAEAAAACABcAAAACAAEAAAACABYAAAABAAIAAAACABUAAAACAAEAAAACABQAAAABAAIAAAACABMAAAABAAIAAAACABIAAAACAAEAAAACABEAAAACAAIAAAACABAAAAABAAIAAAACAA8AAAABAAIAAAACAA4AAAABAAEAAAACAA0AAAABAAIAAAACAAwAAAACAAEAAAACAAsAAAACAAEAAAACAAoAAAACAAEAAAACAAkAAAACAAEAAAACAAgAAAABAAEAAAACAAcAAAACAAEAAAACAAYAAAABAAIAAAACAAUAAAACAAEAAAACAAQAAAABAAIAAAACAAMAAAABAAIAAAACAAIAAAACAAEAAAACAAEAAAABAAIAAAACAAAAAAACAAAAAAABACcAAAABAAMAAAABACYAAAACAAIAAAABACUAAAABAAEAAAABACQAAAACAAIAAAABACMAAAABAAIAAAABACIAAAABAAIAAAABACEAAAABAAIAAAABACAAAAACAAIAAAABAB8AAAABAAIAAAABAB4AAAABAAIAAAABAB0AAAACAAEAAAABABwAAAACAAEAAAABABsAAAABAAIAAAABABoAAAACAAIAAAABABkAAAABAAIAAAABABgAAAACAAIAAAABABcAAAACAAIAAAABABYAAAACAAEAAAABABUAAAACAAIAAAABABQAAAACAAIAAAABABMAAAABAAIAAAABABIAAAACAAIAAAABABEAAAABAAIAAAABABAAAAACAAIAAAABAA8AAAABAAIAAAABAA4AAAACAAIAAAABAA0AAAABAAEAAAABAAwAAAACAAEAAAABAAsAAAACAAIAAAABAAoAAAABAAIAAAABAAkAAAABAAEAAAABAAgAAAABAAIAAAABAAcAAAABAAEAAAABAAYAAAACAAIAAAABAAUAAAABAAEAAAABAAQAAAABAAIAAAABAAMAAAABAAEAAAABAAIAAAABAAEAAAABAAEAAAABAAEAAAABAAAAAAABAAAAAAAAACcAAAAAAAMAAAAAACYAAAAAAAIAAAAAACUAAAAAAAIAAAAAACQAAAAAAAIAAAAAACMAAAAAAAIAAAAAACIAAAAAAAIAAAAAACEAAAAAAAIAAAAAACAAAAAAAAIAAAAAAB8AAAAAAAEAAAAAAB4AAAAAAAIAAAAAAB0AAAAAAAIAAAAAABwAAAAAAAEAAAAAABsAAAAAAAIAAAAAABoAAAAAAAEAAAAAABkAAAAAAAIAAAAAABgAAAAAAAEAAAAAABcAAAAAAAEAAAAAABYAAAAAAAEAAAAAABUAAAAAAAIAAAAAABQAAAAAAAEAAAAAABMAAAAAAAIAAAAAABIAAAAAAAIAAAAAABEAAAAAAAIAAAAAABAAAAAAAAEAAAAAAA8AAAAAAAIAAAAAAA4AAAAAAAEAAAAAAA0AAAAAAAEAAAAAAAwAAAAAAAEAAAAAAAsAAAAAAAEAAAAAAAoAAAAAAAEAAAAAAAkAAAAAAAIAAAAAAAgAAAAAAAIAAAAAAAcAAAAAAAEAAAAAAAYAAAAAAAIAAAAAAAUAAAAAAAIAAAAAAAQAAAAAAAIAAAAAAAMAAAAAAAEAAAAAAAIAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAAAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_wg4nh")
+
+[node name="TerrenosEscenario" type="TileMapLayer" parent="."]
+position = Vector2(9, -16)
+tile_map_data = PackedByteArray("AAAHAB0AAAACAAAAAAAGAB0AAAABAAAAAAAFAB0AAAABAAAAAAAEAB0AAAABAAAAAAADAB0AAAABAAAAAAACAB0AAAABAAAAAAABAB0AAAABAAAAAAAAAB0AAAAAAAAAAAABAB4AAAABAAEAAAAAAB4AAAAAAAEAAAACAB4AAAABAAEAAAADAB4AAAABAAEAAAAEAB4AAAABAAEAAAAFAB4AAAABAAEAAAAGAB4AAAABAAEAAAAHAB4AAAACAAEAAAAHACIAAAACAAEAAAAHACEAAAACAAEAAAAHACAAAAACAAEAAAAHAB8AAAACAAEAAAAGACIAAAABAAEAAAAGACEAAAABAAEAAAAGACAAAAABAAEAAAAGAB8AAAABAAEAAAAFACIAAAABAAEAAAAFACEAAAABAAEAAAAFACAAAAABAAEAAAAFAB8AAAABAAEAAAAEACIAAAABAAEAAAAEACEAAAABAAEAAAAEACAAAAABAAEAAAAEAB8AAAABAAEAAAADACIAAAABAAEAAAADACEAAAABAAEAAAADACAAAAABAAEAAAADAB8AAAABAAEAAAACACIAAAABAAEAAAACACEAAAABAAEAAAACACAAAAABAAEAAAACAB8AAAABAAEAAAADACMAAAABAAIAAAACACMAAAABAAIAAAAEACMAAAABAAIAAAAFACMAAAABAAIAAAAGACMAAAAAAAEAAAAHACMAAAACAAEAAAABAB8AAAAAAAEAAAAAAB8AAAAAAAIAAAAGAAgAAAACAAAAAAAFAAsAAAABAAEAAAAFAAoAAAABAAEAAAAFAAkAAAABAAEAAAAFAAgAAAABAAAAAAAEAAwAAAABAAEAAAAEAAsAAAABAAEAAAAEAAoAAAABAAEAAAAEAAkAAAABAAEAAAAEAAgAAAABAAAAAAADAAwAAAABAAEAAAADAAsAAAABAAEAAAADAAoAAAABAAEAAAADAAkAAAABAAEAAAADAAgAAAABAAAAAAACAAwAAAABAAEAAAACAAsAAAABAAEAAAACAAoAAAABAAEAAAACAAkAAAABAAEAAAACAAgAAAABAAAAAAABAAwAAAABAAEAAAABAAsAAAABAAEAAAABAAoAAAABAAEAAAABAAkAAAABAAEAAAABAAgAAAABAAAAAAAAAAwAAAAAAAEAAAAAAAsAAAAAAAEAAAAAAAoAAAAAAAEAAAAAAAkAAAAAAAEAAAAAAAgAAAAAAAAAAAACAA0AAAABAAEAAAADAA0AAAABAAEAAAAEAA0AAAABAAEAAAAGAAoAAAACAAEAAAAGAAsAAAACAAEAAAAFAAwAAAABAAEAAAABACAAAAAAAAEAAAABACEAAAAAAAEAAAABACIAAAAAAAEAAAABACMAAAAAAAIAAAAbACYAAAABAAEAAAAbACUAAAABAAEAAAAbACQAAAABAAEAAAAbACMAAAABAAEAAAAbACIAAAABAAEAAAAbACEAAAABAAEAAAAbACAAAAABAAEAAAAbAB8AAAABAAAAAAAaACYAAAABAAEAAAAaACUAAAABAAEAAAAaACQAAAABAAEAAAAaACMAAAABAAEAAAAaACIAAAABAAEAAAAaACEAAAABAAEAAAAaACAAAAABAAEAAAAaAB8AAAABAAAAAAAZACYAAAABAAEAAAAZACUAAAABAAEAAAAZACQAAAABAAEAAAAZACMAAAABAAEAAAAZACIAAAABAAEAAAAZACEAAAABAAEAAAAZACAAAAABAAEAAAAZAB8AAAABAAAAAAAYACYAAAABAAEAAAAYACUAAAABAAEAAAAYACQAAAABAAEAAAAYACMAAAABAAEAAAAYACIAAAABAAEAAAAYACEAAAABAAEAAAAYACAAAAABAAEAAAAYAB8AAAABAAAAAAAXACYAAAABAAEAAAAXACUAAAABAAEAAAAXACQAAAABAAEAAAAXACMAAAABAAEAAAAXACIAAAABAAEAAAAXACEAAAABAAEAAAAXACAAAAABAAEAAAAXAB8AAAABAAAAAAAWACYAAAABAAEAAAAWACUAAAABAAEAAAAWACQAAAABAAEAAAAWACMAAAABAAEAAAAWACIAAAABAAEAAAAWACEAAAABAAEAAAAWACAAAAABAAEAAAAWAB8AAAABAAAAAAAVACYAAAABAAEAAAAVACUAAAABAAEAAAAVACQAAAABAAEAAAAVACMAAAABAAEAAAAVACIAAAABAAEAAAAVACEAAAABAAEAAAAVACAAAAABAAEAAAAVAB8AAAABAAAAAAAUACYAAAABAAEAAAAUACUAAAABAAEAAAAUACQAAAABAAEAAAAUACMAAAABAAEAAAAUACIAAAABAAEAAAAUACEAAAABAAEAAAAUACAAAAABAAEAAAAUAB8AAAABAAAAAAATACYAAAABAAEAAAATACUAAAABAAEAAAATACQAAAABAAEAAAATACMAAAABAAEAAAATACIAAAABAAEAAAATACEAAAABAAEAAAATACAAAAABAAEAAAATAB8AAAABAAAAAAASACYAAAABAAEAAAASACUAAAABAAEAAAASACQAAAABAAEAAAASACMAAAABAAEAAAASACIAAAABAAEAAAASACEAAAABAAEAAAASACAAAAABAAEAAAASAB8AAAABAAAAAAARACYAAAABAAEAAAARACUAAAABAAEAAAARACQAAAABAAEAAAARACMAAAABAAEAAAARACIAAAABAAEAAAARACEAAAABAAEAAAARACAAAAABAAEAAAARAB8AAAABAAAAAAAQACYAAAABAAEAAAAQACUAAAABAAEAAAAQACQAAAABAAEAAAAQACMAAAABAAEAAAAQACIAAAABAAEAAAAQACEAAAABAAEAAAAQACAAAAABAAEAAAAQAB8AAAABAAAAAAAPACYAAAABAAEAAAAPACUAAAABAAEAAAAPACQAAAABAAEAAAAPACMAAAABAAEAAAAPACIAAAABAAEAAAAPACEAAAABAAEAAAAPACAAAAABAAEAAAAPAB8AAAABAAAAAAAOACYAAAABAAEAAAAOACUAAAABAAEAAAAOACQAAAABAAEAAAAOACMAAAABAAEAAAAOACIAAAABAAEAAAAOACEAAAABAAEAAAAOACAAAAABAAEAAAAOAB8AAAABAAAAAAANACYAAAAAAAEAAAANACUAAAAAAAEAAAANACQAAAAAAAEAAAANACMAAAAAAAEAAAANACIAAAAAAAEAAAANACEAAAAAAAEAAAANACAAAAAAAAEAAAANAB8AAAAAAAAAAAAHACYAAAACAAEAAAAHACUAAAACAAEAAAAHACQAAAACAAEAAAAGACYAAAAAAAEAAAAGACUAAAAAAAEAAAAGACQAAAAAAAEAAAAcACYAAAABAAEAAAAcACUAAAABAAEAAAAcACQAAAABAAEAAAAcACMAAAABAAEAAAAcACIAAAABAAEAAAAcACEAAAABAAEAAAAcACAAAAABAAEAAAAcAB8AAAABAAAAAAAiACYAAAABAAEAAAAiACUAAAABAAEAAAAiACQAAAABAAAAAAAhACYAAAABAAEAAAAhACUAAAABAAEAAAAhACQAAAABAAAAAAAgACYAAAABAAEAAAAgACUAAAABAAEAAAAgACQAAAABAAAAAAAfACYAAAABAAEAAAAfACUAAAABAAEAAAAfACQAAAABAAAAAAAeACYAAAABAAEAAAAeACUAAAABAAEAAAAeACQAAAABAAEAAAAeACMAAAACAAEAAAAeACIAAAACAAEAAAAeACEAAAACAAEAAAAeACAAAAACAAEAAAAdACYAAAABAAEAAAAdACUAAAABAAEAAAAdACQAAAABAAEAAAAdACMAAAABAAEAAAAdACIAAAABAAEAAAAdACEAAAABAAEAAAAdACAAAAABAAEAAAAdAB8AAAABAAAAAAArACYAAAABAAEAAAArACUAAAABAAEAAAArACQAAAABAAEAAAArACMAAAABAAAAAAAqACYAAAABAAEAAAAqACUAAAABAAEAAAAqACQAAAABAAEAAAAqACMAAAAAAAAAAAApACYAAAABAAEAAAApACUAAAABAAEAAAApACQAAAABAAAAAAAoACYAAAABAAEAAAAoACUAAAABAAEAAAAoACQAAAABAAAAAAAnACYAAAABAAEAAAAnACUAAAABAAEAAAAnACQAAAABAAAAAAAmACYAAAABAAEAAAAmACUAAAABAAEAAAAmACQAAAABAAAAAAAlACYAAAABAAEAAAAlACUAAAABAAEAAAAlACQAAAABAAAAAAAkACYAAAABAAEAAAAkACUAAAABAAEAAAAkACQAAAABAAAAAAAjACYAAAABAAEAAAAjACUAAAABAAEAAAAjACQAAAABAAAAAAAwACYAAAABAAAAAAAvACYAAAABAAEAAAAvACUAAAACAAEAAAAvACQAAAACAAEAAAAuACYAAAABAAEAAAAuACUAAAABAAEAAAAuACQAAAABAAEAAAAtACYAAAABAAEAAAAtACUAAAABAAEAAAAtACQAAAABAAEAAAAtACMAAAABAAAAAAAsACYAAAABAAEAAAAsACUAAAABAAEAAAAsACQAAAABAAEAAAAsACMAAAABAAAAAAA5ACYAAAABAAEAAAA5ACUAAAAAAAEAAAA5ACQAAAAAAAEAAAA5ACMAAAAAAAEAAAA5ACIAAAAAAAAAAAA1ACYAAAABAAEAAAA1ACUAAAACAAEAAAA1ACQAAAACAAEAAAA1ACMAAAACAAEAAAA1ACIAAAACAAAAAAA0ACYAAAABAAEAAAA0ACUAAAABAAEAAAA0ACQAAAABAAEAAAA0ACMAAAABAAEAAAA0ACIAAAABAAAAAAAzACYAAAABAAEAAAAzACUAAAAAAAEAAAAzACQAAAAAAAEAAAAzACMAAAAAAAEAAAAzACIAAAAAAAAAAAAyACYAAAABAAAAAAAxACYAAAABAAAAAAA/ACYAAAACAAEAAAA/ACUAAAACAAEAAAA/ACQAAAACAAEAAAA/ACMAAAACAAAAAAA+ACYAAAABAAEAAAA+ACUAAAABAAEAAAA+ACQAAAABAAEAAAA+ACMAAAABAAEAAAA9ACYAAAABAAEAAAA9ACUAAAABAAEAAAA9ACQAAAABAAEAAAA9ACMAAAABAAEAAAA8ACYAAAABAAEAAAA8ACUAAAABAAEAAAA8ACQAAAABAAEAAAA8ACMAAAABAAEAAAA7ACYAAAABAAEAAAA7ACUAAAABAAEAAAA7ACQAAAABAAEAAAA7ACMAAAABAAEAAAA6ACYAAAABAAEAAAA6ACUAAAABAAEAAAA6ACQAAAABAAEAAAA6ACMAAAABAAEAAAANACcAAAAAAAIAAABGAAsAAAACAAEAAABGAAoAAAACAAEAAABGAAkAAAACAAEAAABGAAgAAAACAAEAAABGAAcAAAACAAAAAABFAAsAAAABAAEAAABFAAoAAAABAAEAAABFAAkAAAABAAEAAABFAAgAAAABAAEAAABFAAcAAAABAAAAAABEAAsAAAABAAEAAABEAAgAAAABAAEAAABEAAcAAAAAAAAAAABFAAwAAAABAAEAAABGAAwAAAACAAEAAABGAA0AAAACAAEAAABFAA0AAAABAAEAAABEAAwAAAABAAEAAABEAA0AAAABAAEAAABFAA4AAAABAAEAAABEAA4AAAABAAEAAABDAA4AAAABAAEAAABDAA0AAAABAAEAAABDAAwAAAABAAEAAABCAA4AAAABAAEAAABCAA0AAAABAAEAAABCAAwAAAABAAEAAABBAA4AAAABAAEAAABBAA0AAAABAAEAAABBAAwAAAABAAEAAABAAA4AAAABAAEAAABAAA0AAAABAAEAAABAAAwAAAABAAEAAAA/AA4AAAABAAEAAAA/AA0AAAABAAEAAAA/AAwAAAABAAEAAAA+AA4AAAAAAAEAAAA+AA0AAAAAAAEAAAA+AAwAAAAAAAEAAAA/AA8AAAABAAIAAAA+AA8AAAAAAAIAAABAAA8AAAABAAIAAABBAA8AAAABAAIAAABCAA8AAAABAAIAAABDAA8AAAABAAIAAABEAA8AAAABAAIAAABFAA8AAAABAAIAAABDAAsAAAABAAEAAABCAAsAAAABAAEAAABBAAsAAAABAAEAAABAAAsAAAABAAEAAAA/AAsAAAABAAAAAAA+AAsAAAAAAAAAAABGAA4AAAACAAEAAABGAA8AAAACAAIAAAA9AAsAAAAOAAgAAAA8AAsAAAANAAgAAAA7AAsAAAAMAAgAAAAGAAwAAAACAAEAAAAFABEAAAACAAEAAAAFABAAAAACAAEAAAAFAA8AAAACAAEAAAAFAA4AAAACAAEAAAAFAA0AAAABAAEAAAAEABIAAAACAAEAAAAEABEAAAABAAEAAAAEABAAAAABAAEAAAAEAA8AAAABAAEAAAAEAA4AAAABAAEAAAADABIAAAAAAAEAAAADABEAAAABAAEAAAADABAAAAABAAEAAAADAA8AAAABAAEAAAADAA4AAAABAAEAAAACABEAAAAAAAEAAAACABAAAAABAAEAAAACAA8AAAABAAEAAAACAA4AAAABAAEAAAABAA0AAAAAAAEAAAABABAAAAAAAAEAAAABAA8AAAAAAAEAAAABAA4AAAAAAAEAAAAHACcAAAACAAIAAAAPAAgAAAANAAgAAAAGAAkAAAACAAEAAAATABwAAAAKAAkAAAATABsAAAAKAAgAAAATABoAAAAKAAgAAAATABcAAAAKAAkAAAATABYAAAAKAAgAAAATABUAAAAKAAgAAAAXABsAAAAIAAoAAAAXABoAAAAKAAgAAAAXABkAAAAKAAgAAAAXABYAAAAKAAkAAAAXABUAAAAKAAgAAAAXABQAAAAKAAgAAAARABMAAAAOAAgAAAAQABMAAAAOAAgAAAAPABMAAAAOAAgAAAAOABMAAAANAAgAAAALABEAAAANAAgAAAAIAA8AAAAMAAgAAAAKAAsAAAAIAAoAAAAKAAoAAAAKAAgAAAAKAAkAAAAKAAgAAAAKAAgAAAAKAAgAAAAKAAcAAAAKAAgAAAAVAAkAAAAMAAgAAAAWAAkAAAANAAgAAAAXAAkAAAAMAAgAAAAYAAkAAAAOAAgAAAAZAAkAAAAMAAgAAAAaAAkAAAANAAgAAAAbAAkAAAAMAAgAAAAeAB8AAAACAAAAAAAeAAsAAAAGAAgAAAAeAAwAAAAGAAoAAAAeAA0AAAAGAAoAAAAeAA4AAAAGAAoAAABEAAkAAAABAAEAAABEAAoAAAABAAEAAABDAAoAAAABAAEAAABDAAkAAAABAAEAAABCAAkAAAABAAEAAABCAAgAAAAAAAAAAABDAAgAAAABAAAAAABCAAoAAAABAAEAAABBAAoAAAABAAEAAABBAAkAAAAAAAAAAABAAAoAAAAAAAAAAAAzAAsAAAAGAAoAAAAzAAwAAAAGAAoAAAAzAA0AAAAGAAoAAAAzAA4AAAAKAAkAAAAvABAAAAAKAAgAAAAvABEAAAAGAAoAAAAvABIAAAAGAAoAAAAvABMAAAAGAAoAAAAzABUAAAAKAAgAAAAzABYAAAAGAAoAAAAzABcAAAAGAAoAAAAvABsAAAAKAAgAAAAvABwAAAAGAAoAAAAvABoAAAAKAAgAAAAvABkAAAAKAAgAAAAzABQAAAAKAAgAAAAzABMAAAAKAAgAAAAvACMAAAACAAAAAAAuACMAAAABAAAAAAAoABQAAAANAAgAAAApABQAAAAMAAgAAAAvAB0AAAAKAAkAAAAzAAoAAAAIAAoAAAArABIAAAANAAgAAAAsABIAAAAOAAgAAAApABAAAAANAAgAAAAoABAAAAANAAgAAAArAA4AAAAOAAgAAAAsAA4AAAAMAAgAAAApAAwAAAANAAgAAAAoAAwAAAAMAAgAAAArAAoAAAAMAAgAAAAsAAoAAAANAAgAAAAvAAgAAAAOAAgAAAAuAAgAAAANAAgAAAAzAA8AAAAGAAoAAAAzABAAAAAGAAoAAAAzABEAAAAGAAoAAAAzABIAAAAGAAkAAAAvABgAAAAKAAgAAAAvABcAAAAIAAkAAAAvABYAAAAKAAgAAAAvABQAAAAGAAkAAAAvABUAAAAGAAkAAAA6ACIAAAABAAAAAAA7ACIAAAABAAEAAAA7ACEAAAAAAAAAAAA8ACEAAAABAAEAAAA8ACIAAAABAAEAAAA9ACEAAAABAAEAAAA9ACIAAAABAAEAAAA9ACAAAAABAAEAAAA+ACAAAAACAAEAAAA+ACEAAAACAAEAAAA+AB8AAAACAAEAAAA9AB8AAAAAAAAAAAA8ACAAAAAAAAAAAAA+ACIAAAACAAEAAAA+AB4AAAACAAAAAAAOAAgAAAANAAgAAAAUAAkAAAAOAAgAAAATAAkAAAANAAgAAAAGAA0AAAACAAEAAAAGAA4AAAACAAIAAAA6AAsAAAAMAAgAAAA5AAsAAAAOAAgAAAA1ACcAAAABAAIAAAA5ACcAAAABAAIAAAA2ACYAAAABAAAAAAA2ACcAAAABAAIAAAA3ACYAAAABAAAAAAA3ACcAAAABAAIAAAA4ACYAAAABAAAAAAA4ACcAAAABAAIAAAA2AAoAAAAOAAgAAAAkAB8AAAAOAAgAAAAqACEAAAAOAAgAAAAnACAAAAAMAAgAAAAgAB8AAAAOAAgAAAA=")
+tile_set = SubResource("TileSet_t8a1h")
+
+[node name="Bordes" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAQAAAABAAAAAAABAAQAAAACAAAAAAABAAQAAAADAAAAAAABAAQAAAAEAAAAAAABAAQAAAAFAAAAAAABAAQAAAAGAAAAAAABAAQAAAAHAAAAAAABAAQAAAAIAAAAAAABAAQAAAAJAAAAAAABAAQAAAAKAAAAAAABAAQAAAALAAAAAAABAAQAAAAMAAAAAAABAAQAAAANAAAAAAABAAQAAAAOAAAAAAABAAQAAAAPAAAAAAABAAQAAAAQAAAAAAABAAQAAAARAAAAAAABAAQAAAASAAAAAAABAAQAAAATAAAAAAABAAQAAAAUAAAAAAABAAQAAAAVAAAAAAABAAQAAAAWAAAAAAABAAQAAAAXAAAAAAABAAQAAAAYAAAAAAABAAQAAAAZAAAAAAABAAQAAAAaAAAAAAABAAQAAAAbAAAAAAABAAQAAAAcAAAAAAABAAQAAAAdAAAAAAABAAQAAAAeAAAAAAABAAQAAAAfAAAAAAABAAQAAAAgAAAAAAABAAQAAAAhAAAAAAABAAQAAAAiAAAAAAABAAQAAAAiAAEAAAABAAYAAAAhAAEAAAABAAYAAAAgAAEAAAABAAYAAAAfAAEAAAABAAYAAAAeAAEAAAABAAYAAAAdAAEAAAABAAYAAAAcAAEAAAABAAYAAAAbAAEAAAABAAYAAAAaAAEAAAABAAYAAAAZAAEAAAABAAYAAAAYAAEAAAABAAYAAAAXAAEAAAABAAYAAAAWAAEAAAABAAYAAAAVAAEAAAABAAYAAAAUAAEAAAABAAYAAAATAAEAAAABAAYAAAASAAEAAAABAAYAAAARAAEAAAABAAYAAAAQAAEAAAABAAYAAAAPAAEAAAABAAYAAAAOAAEAAAABAAYAAAANAAEAAAABAAYAAAAMAAEAAAABAAYAAAALAAEAAAABAAYAAAAKAAEAAAABAAYAAAAJAAEAAAABAAYAAAAIAAEAAAABAAYAAAAHAAEAAAABAAYAAAAGAAEAAAABAAYAAAAFAAEAAAABAAYAAAAEAAEAAAABAAYAAAADAAEAAAABAAYAAAACAAEAAAABAAYAAAABAAEAAAADAAQAAAAAAAEAAAAAAAUAAAAAAAIAAAAAAAUAAAAAAAMAAAAAAAUAAAAAAAQAAAAAAAUAAAABAAQAAAACAAUAAAABAAUAAAACAAUAAAABAAYAAAACAAUAAAABAAcAAAACAAUAAAABAAMAAAACAAUAAAAAAAUAAAAAAAUAAAAAAAYAAAAAAAUAAAAAAAcAAAAAAAUAAAAAAAgAAAAAAAUAAAAAAAkAAAAAAAUAAAABAAIAAAACAAUAAAAAAAoAAAAAAAUAAAAAAAsAAAAAAAUAAAAAAAwAAAAAAAUAAAAAAA0AAAAAAAUAAAAAAA4AAAAAAAUAAAAAAA8AAAAAAAUAAAAAABAAAAAAAAUAAAAAABEAAAAAAAUAAAAAABIAAAAAAAUAAAAAABMAAAAAAAUAAAAAABQAAAAAAAUAAAAAABUAAAAAAAUAAAAAABYAAAAAAAUAAAAAABcAAAAAAAUAAAAAABgAAAAAAAUAAAAAABkAAAAAAAUAAAAAABoAAAAAAAUAAAAAABsAAAAAAAUAAAAAABwAAAAAAAUAAAAAAB0AAAAAAAUAAAAAAB4AAAAAAAUAAAAAAB8AAAAAAAUAAAAAACAAAAAAAAUAAAAAACEAAAAAAAUAAAAAACIAAAAAAAUAAAAAACMAAAAAAAUAAAAAACQAAAAAAAUAAAAAACUAAAAAAAUAAAAAACYAAAAAAAUAAAAAACcAAAAAAAYAAAABACcAAAABAAYAAAACACcAAAABAAYAAAADACcAAAABAAYAAAABACYAAAABAAUAAAABACUAAAABAAUAAAABACQAAAABAAUAAAABACMAAAABAAUAAAABACIAAAADAAUAAAABACEAAAACAAUAAAABACAAAAACAAUAAAABAB8AAAACAAUAAAABAB4AAAACAAUAAAABAB0AAAACAAUAAAABABwAAAACAAUAAAABABsAAAACAAUAAAABABoAAAACAAUAAAABABkAAAACAAUAAAABABgAAAACAAUAAAABABcAAAACAAUAAAABABYAAAACAAUAAAABABUAAAACAAUAAAABABQAAAADAAQAAAABABMAAAABAAUAAAABABIAAAABAAUAAAABABEAAAABAAUAAAABABAAAAABAAUAAAABAA8AAAABAAUAAAABAA4AAAABAAUAAAABAA0AAAABAAUAAAABAAsAAAADAAUAAAABAAwAAAABAAUAAAABAAgAAAACAAUAAAABAAkAAAACAAUAAAABAAoAAAACAAUAAAAEACcAAAABAAYAAAACACYAAAABAAUAAAADACYAAAABAAUAAAAEACYAAAABAAUAAAAFACcAAAABAAYAAAAGACcAAAABAAYAAAAFACYAAAABAAUAAAAGACYAAAABAAUAAAAHACYAAAADAAUAAAAIACYAAAABAAQAAAAJACYAAAABAAQAAAAHACcAAAABAAYAAAAIACcAAAABAAYAAAAJACcAAAABAAYAAAAKACcAAAABAAYAAAALACcAAAABAAYAAAAMACcAAAABAAYAAAANACcAAAABAAYAAAAOACcAAAABAAYAAAAPACcAAAABAAYAAAAQACcAAAABAAYAAABHACcAAAACAAYAAABHACYAAAACAAUAAABHACUAAAACAAUAAABGACcAAAABAAYAAABGACYAAAABAAUAAABGACUAAAABAAUAAABFACcAAAABAAYAAABFACYAAAABAAUAAABEACcAAAABAAYAAABEACYAAAABAAUAAABDACcAAAABAAYAAABDACYAAAABAAUAAABCACcAAAABAAYAAABCACYAAAABAAUAAABBACcAAAABAAYAAABBACYAAAABAAUAAABAACcAAAABAAYAAABAACYAAAABAAUAAAA/ACcAAAABAAYAAAA/ACYAAAAEAAUAAAA+ACcAAAABAAYAAAA+ACYAAAABAAQAAAA9ACcAAAABAAYAAAA9ACYAAAABAAQAAAA8ACcAAAABAAYAAAA8ACYAAAABAAQAAAA7ACcAAAABAAYAAAA7ACYAAAABAAQAAAA6ACcAAAABAAYAAAA6ACYAAAABAAQAAAA5ACcAAAABAAYAAAA5ACYAAAABAAQAAAA4ACcAAAABAAYAAAA4ACYAAAABAAQAAAA3ACcAAAABAAYAAAA3ACYAAAABAAQAAAA2ACcAAAABAAYAAAA2ACYAAAABAAQAAAA1ACcAAAABAAYAAAA1ACYAAAABAAQAAAA0ACcAAAABAAYAAAA0ACYAAAABAAQAAAAzACcAAAABAAYAAAAzACYAAAABAAQAAAAyACcAAAABAAYAAAAyACYAAAABAAQAAAAxACcAAAABAAYAAAAxACYAAAABAAQAAAAwACcAAAABAAYAAAAwACYAAAABAAQAAAAvACcAAAABAAYAAAAvACYAAAABAAQAAAAuACcAAAABAAYAAAAuACYAAAABAAQAAAAtACcAAAABAAYAAAAtACYAAAABAAQAAAAsACcAAAABAAYAAAAsACYAAAABAAQAAAArACcAAAABAAYAAAArACYAAAADAAUAAAAqACcAAAABAAYAAAAqACYAAAABAAUAAAApACcAAAABAAYAAAApACYAAAABAAUAAAAoACcAAAABAAYAAAAoACYAAAABAAUAAAAnACcAAAABAAYAAAAnACYAAAABAAUAAAAmACcAAAABAAYAAAAmACYAAAABAAUAAAAlACcAAAABAAYAAAAlACYAAAABAAUAAAAkACcAAAABAAYAAAAkACYAAAABAAUAAAAjACcAAAABAAYAAAAjACYAAAABAAUAAAAiACcAAAABAAYAAAAiACYAAAABAAUAAAAhACcAAAABAAYAAAAhACYAAAABAAUAAAAgACcAAAABAAYAAAAgACYAAAABAAUAAAAfACcAAAABAAYAAAAfACYAAAABAAUAAAAeACcAAAABAAYAAAAeACYAAAABAAUAAAAdACcAAAABAAYAAAAdACYAAAABAAUAAAAcACcAAAABAAYAAAAcACYAAAABAAUAAAAbACcAAAABAAYAAAAbACYAAAAEAAUAAAAaACcAAAABAAYAAAAaACYAAAABAAQAAAAZACcAAAABAAYAAAAZACYAAAABAAQAAAAYACcAAAABAAYAAAAYACYAAAABAAQAAAAXACcAAAABAAYAAAAXACYAAAABAAQAAAAWACcAAAABAAYAAAAWACYAAAABAAQAAAAVACcAAAABAAYAAAAVACYAAAABAAQAAAAUACcAAAABAAYAAAAUACYAAAABAAQAAAATACcAAAABAAYAAAATACYAAAABAAQAAAASACcAAAABAAYAAAASACYAAAABAAQAAAARACcAAAABAAYAAAARACYAAAABAAQAAAAQACYAAAABAAQAAAAPACYAAAABAAQAAAAOACYAAAABAAQAAAANACYAAAABAAQAAAAMACYAAAABAAQAAAALACYAAAABAAQAAAAKACYAAAABAAQAAABHACQAAAACAAUAAABHACMAAAACAAUAAABHACIAAAACAAUAAABHACEAAAACAAUAAABHACAAAAACAAUAAABHAB8AAAACAAUAAABHAB4AAAACAAUAAABHAB0AAAACAAUAAABHABwAAAACAAUAAABHABsAAAACAAUAAABHABoAAAACAAUAAABHABkAAAACAAUAAABHABgAAAACAAUAAABHABcAAAACAAUAAABHABYAAAACAAUAAABHABUAAAACAAUAAABHABQAAAACAAUAAABHABMAAAACAAUAAABHABIAAAACAAUAAABHABEAAAACAAUAAABHABAAAAACAAUAAABHAA8AAAACAAUAAABHAA4AAAACAAUAAABHAA0AAAACAAUAAABHAAwAAAACAAUAAABHAAsAAAACAAUAAABHAAoAAAACAAUAAABHAAkAAAACAAUAAABHAAgAAAACAAUAAABHAAcAAAACAAUAAABHAAYAAAACAAUAAABHAAUAAAACAAUAAABHAAQAAAACAAUAAABHAAMAAAACAAUAAABHAAIAAAACAAUAAABHAAEAAAACAAUAAABHAAAAAAACAAQAAABGACQAAAABAAUAAABGACMAAAABAAUAAABGACIAAAABAAUAAABGACEAAAABAAUAAABGACAAAAABAAUAAABGAB8AAAABAAUAAABGAB4AAAABAAUAAABGAB0AAAAEAAUAAABGABwAAAAAAAUAAABGABsAAAAAAAUAAABGABoAAAAAAAUAAABGABkAAAAAAAUAAABGABgAAAAAAAUAAABGABcAAAAAAAUAAABGABYAAAAAAAUAAABGABUAAAAAAAUAAABGABQAAAAAAAUAAABGABMAAAAAAAUAAABGABIAAAAAAAUAAABGABEAAAAAAAUAAABGABAAAAAAAAUAAABGAA8AAAAAAAUAAABGAA4AAAAAAAUAAABGAA0AAAAAAAUAAABGAAwAAAAAAAUAAABGAAsAAAAAAAUAAABGAAoAAAAAAAUAAABGAAkAAAAAAAUAAABGAAgAAAAAAAUAAABGAAcAAAAAAAUAAABGAAYAAAAAAAUAAABGAAUAAAAAAAUAAABGAAQAAAAAAAUAAABGAAMAAAAAAAUAAABGAAIAAAAAAAUAAABGAAEAAAAEAAQAAABGAAAAAAABAAQAAABFAAEAAAABAAYAAABFAAAAAAABAAQAAABEAAEAAAABAAYAAABEAAAAAAABAAQAAABDAAEAAAABAAYAAABDAAAAAAABAAQAAABCAAEAAAABAAYAAABCAAAAAAABAAQAAABBAAEAAAABAAYAAABBAAAAAAABAAQAAABAAAEAAAABAAYAAABAAAAAAAABAAQAAAA/AAEAAAABAAYAAAA/AAAAAAABAAQAAAA+AAEAAAADAAQAAAA+AAAAAAABAAQAAAA9AAEAAAABAAUAAAA9AAAAAAABAAQAAAA8AAEAAAABAAUAAAA8AAAAAAABAAQAAAA7AAEAAAABAAUAAAA7AAAAAAABAAQAAAA6AAEAAAABAAUAAAA6AAAAAAABAAQAAAA5AAEAAAABAAUAAAA5AAAAAAABAAQAAAA4AAEAAAABAAUAAAA4AAAAAAABAAQAAAA3AAEAAAABAAUAAAA3AAAAAAABAAQAAAA2AAEAAAABAAUAAAA2AAAAAAABAAQAAAA1AAEAAAABAAUAAAA1AAAAAAABAAQAAAA0AAEAAAABAAUAAAA0AAAAAAABAAQAAAAzAAEAAAABAAUAAAAzAAAAAAABAAQAAAAyAAEAAAAEAAQAAAAyAAAAAAABAAQAAAAxAAEAAAABAAYAAAAxAAAAAAABAAQAAAAwAAEAAAABAAYAAAAwAAAAAAABAAQAAAAvAAEAAAABAAYAAAAvAAAAAAABAAQAAAAuAAEAAAABAAYAAAAuAAAAAAABAAQAAAAtAAEAAAABAAYAAAAtAAAAAAABAAQAAAAsAAEAAAABAAYAAAAsAAAAAAABAAQAAAArAAEAAAABAAYAAAArAAAAAAABAAQAAAAqAAEAAAABAAYAAAAqAAAAAAABAAQAAAApAAEAAAABAAYAAAApAAAAAAABAAQAAAAoAAEAAAABAAYAAAAoAAAAAAABAAQAAAAnAAEAAAABAAYAAAAnAAAAAAABAAQAAAAmAAEAAAABAAYAAAAmAAAAAAABAAQAAAAlAAEAAAABAAYAAAAlAAAAAAABAAQAAAAkAAEAAAABAAYAAAAkAAAAAAABAAQAAAAjAAEAAAABAAYAAAAjAAAAAAABAAQAAAAHACUAAAACAAUAAAAHACQAAAACAAUAAAAHACMAAAACAAUAAAAHACIAAAACAAQAAAAGACUAAAABAAUAAAAGACQAAAABAAUAAAAGACMAAAABAAUAAAAGACIAAAABAAQAAAAFACUAAAABAAUAAAAFACQAAAABAAUAAAAFACMAAAABAAUAAAAFACIAAAABAAQAAAAEACUAAAABAAUAAAAEACQAAAABAAUAAAAEACMAAAABAAUAAAAEACIAAAABAAQAAAADACUAAAABAAUAAAADACQAAAABAAUAAAADACMAAAABAAUAAAADACIAAAABAAQAAAACACUAAAABAAUAAAACACQAAAABAAUAAAACACMAAAABAAUAAAACACIAAAABAAQAAABFACUAAAABAAUAAABFACQAAAABAAUAAABFACMAAAABAAUAAABFACIAAAABAAUAAABFACEAAAABAAUAAABFACAAAAABAAUAAABFAB8AAAABAAUAAABFAB4AAAABAAUAAABFAB0AAAABAAQAAABEACUAAAABAAUAAABEACQAAAABAAUAAABEACMAAAABAAUAAABEACIAAAABAAUAAABEACEAAAABAAUAAABEACAAAAABAAUAAABEAB8AAAABAAUAAABEAB4AAAABAAUAAABEAB0AAAABAAQAAABDACUAAAABAAUAAABDACQAAAABAAUAAABDACMAAAABAAUAAABDACIAAAABAAUAAABDACEAAAABAAUAAABDACAAAAABAAUAAABDAB8AAAABAAUAAABDAB4AAAABAAUAAABDAB0AAAABAAQAAABCACUAAAABAAUAAABCACQAAAABAAUAAABCACMAAAABAAUAAABCACIAAAABAAUAAABCACEAAAABAAUAAABCACAAAAABAAUAAABCAB8AAAABAAUAAABCAB4AAAABAAUAAABCAB0AAAABAAQAAABBACUAAAABAAUAAABBACQAAAABAAUAAABBACMAAAABAAUAAABBACIAAAABAAUAAABBACEAAAABAAUAAABBACAAAAABAAUAAABBAB8AAAABAAUAAABBAB4AAAABAAUAAABBAB0AAAABAAQAAABAACUAAAABAAUAAABAACQAAAABAAUAAABAACMAAAABAAUAAABAACIAAAABAAUAAABAACEAAAABAAUAAABAACAAAAABAAUAAABAAB8AAAABAAUAAABAAB4AAAABAAUAAABAAB0AAAABAAQAAAA/ACUAAAAAAAUAAAA/ACQAAAAAAAUAAAA/ACMAAAAAAAUAAAA/ACIAAAAAAAUAAAA/ACEAAAAAAAUAAAA/ACAAAAAAAAUAAAA/AB8AAAAAAAUAAAA/AB4AAAAAAAUAAAA/AB0AAAAAAAQAAAArACUAAAACAAUAAAArACQAAAACAAUAAAArACMAAAACAAQAAAAqACUAAAABAAUAAAAqACQAAAABAAUAAAAqACMAAAABAAQAAAApACUAAAABAAUAAAApACQAAAABAAUAAAApACMAAAABAAQAAAAoACUAAAABAAUAAAAoACQAAAABAAUAAAAoACMAAAABAAQAAAAnACUAAAABAAUAAAAnACQAAAABAAUAAAAnACMAAAABAAQAAAAmACUAAAABAAUAAAAmACQAAAABAAUAAAAmACMAAAABAAQAAAAlACUAAAABAAUAAAAlACQAAAABAAUAAAAlACMAAAABAAQAAAAkACUAAAABAAUAAAAkACQAAAABAAUAAAAkACMAAAABAAQAAAAjACUAAAABAAUAAAAjACQAAAABAAUAAAAjACMAAAABAAQAAAAiACUAAAABAAUAAAAiACQAAAABAAUAAAAiACMAAAABAAQAAAAhACUAAAABAAUAAAAhACQAAAABAAUAAAAhACMAAAABAAQAAAAgACUAAAABAAUAAAAgACQAAAABAAUAAAAgACMAAAABAAQAAAAfACUAAAABAAUAAAAfACQAAAABAAUAAAAfACMAAAABAAQAAAAeACUAAAABAAUAAAAeACQAAAABAAUAAAAeACMAAAABAAQAAAAdACUAAAABAAUAAAAdACQAAAABAAUAAAAdACMAAAABAAQAAAAcACUAAAABAAUAAAAcACQAAAABAAUAAAAcACMAAAABAAQAAAAbACUAAAAAAAUAAAAbACQAAAAAAAUAAAAbACMAAAAAAAQAAAA+AAIAAAACAAYAAAA9AAIAAAABAAYAAAA8AAIAAAABAAYAAAA7AAIAAAABAAYAAAA6AAIAAAABAAYAAAA5AAIAAAABAAYAAAA4AAIAAAABAAYAAAA3AAIAAAABAAYAAAA2AAIAAAABAAYAAAA1AAIAAAABAAYAAAA0AAIAAAABAAYAAAAzAAIAAAABAAYAAAAyAAIAAAAAAAYAAAACABMAAAACAAUAAAACABIAAAACAAUAAAACABEAAAACAAUAAAACABAAAAACAAUAAAACAA8AAAACAAUAAAACAA4AAAACAAUAAAACAA0AAAACAAUAAAACAAwAAAACAAUAAAACAAsAAAACAAQAAAACABQAAAACAAYAAAA=")
+tile_set = SubResource("TileSet_a3f0g")
+
+[node name="Protagonista" parent="." groups=["bandera", "moneda"] instance=ExtResource("9_wt5cm")]
+position = Vector2(56, 430)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Monedas" type="Node2D" parent="."]
+script = ExtResource("7_av2s6")
+
+[node name="Moneda19" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(112, 102)
+
+[node name="Moneda17" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(740, 534)
+
+[node name="Moneda" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(187, 414)
+
+[node name="Moneda2" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(964, 151)
+
+[node name="Moneda3" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(249, 100)
+
+[node name="Moneda4" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(314, 471)
+
+[node name="Moneda5" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(624, 271)
+
+[node name="Moneda6" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(1041, 134)
+
+[node name="Moneda7" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(665, 171)
+
+[node name="Moneda8" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(714, 123)
+
+[node name="Moneda9" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(386, 294)
+
+[node name="Moneda11" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(386, 119)
+
+[node name="Moneda12" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(1080, 99)
+
+[node name="Moneda13" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(267, 279)
+
+[node name="Moneda14" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(817, 270)
+
+[node name="Moneda15" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(444, 471)
+
+[node name="Moneda16" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(783, 409)
+
+[node name="Moneda18" parent="Monedas" instance=ExtResource("10_8cx6n")]
+position = Vector2(145, 216)
+
+[node name="Pincho" type="Node2D" parent="."]
+
+[node name="Pinchos10" parent="Pincho" instance=ExtResource("12_l5tu8")]
+position = Vector2(626, 536)
+
+[node name="Pinchos" parent="Pincho" instance=ExtResource("12_l5tu8")]
+position = Vector2(143, 584)
+
+[node name="Pinchos2" parent="Pincho" instance=ExtResource("12_l5tu8")]
+position = Vector2(164, 584)
+
+[node name="Pinchos3" parent="Pincho" instance=ExtResource("12_l5tu8")]
+position = Vector2(185, 584)
+
+[node name="Pinchos4" parent="Pincho" instance=ExtResource("12_l5tu8")]
+position = Vector2(206, 584)
+
+[node name="Pinchos5" parent="Pincho" instance=ExtResource("12_l5tu8")]
+position = Vector2(516, 536)
+
+[node name="Pinchos6" parent="Pincho" instance=ExtResource("12_l5tu8")]
+position = Vector2(538, 536)
+
+[node name="Pinchos7" parent="Pincho" instance=ExtResource("12_l5tu8")]
+position = Vector2(560, 536)
+
+[node name="Pinchos8" parent="Pincho" instance=ExtResource("12_l5tu8")]
+position = Vector2(582, 536)
+
+[node name="Pinchos9" parent="Pincho" instance=ExtResource("12_l5tu8")]
+position = Vector2(604, 536)
+
+[node name="Pinchos11" parent="Pincho" instance=ExtResource("12_l5tu8")]
+position = Vector2(670, 536)
+
+[node name="Pinchos12" parent="Pincho" instance=ExtResource("12_l5tu8")]
+position = Vector2(648, 536)
+
+[node name="Pinchos13" parent="Pincho" instance=ExtResource("12_l5tu8")]
+position = Vector2(789, 568)
+
+[node name="Pinchos14" parent="Pincho" instance=ExtResource("12_l5tu8")]
+position = Vector2(814, 568)
+
+[node name="Pinchos15" parent="Pincho" instance=ExtResource("12_l5tu8")]
+position = Vector2(884, 568)
+
+[node name="Pinchos16" parent="Pincho" instance=ExtResource("12_l5tu8")]
+position = Vector2(908, 568)
+
+[node name="Enemigos" type="Node2D" parent="."]
+
+[node name="Enemigo" parent="Enemigos" instance=ExtResource("15_ouj65")]
+position = Vector2(272, 460)
+lim_izq = 220.0
+lim_der = 500.0
+
+[node name="Enemigo2" parent="Enemigos" instance=ExtResource("15_ouj65")]
+position = Vector2(401, 107)
+lim_izq = 325.0
+lim_der = 450.0
+
+[node name="Enemigo3" parent="Enemigos" instance=ExtResource("15_ouj65")]
+position = Vector2(989, 139)
+lim_izq = 925.0
+lim_der = 1020.0
+
+[node name="ContenedorBanderas" type="Node2D" parent="."]
+
+[node name="Bandera3" parent="ContenedorBanderas" groups=["bandera"] instance=ExtResource("10_bjc26")]
+position = Vector2(593, 457)
+
+[node name="Bandera" parent="ContenedorBanderas" groups=["bandera"] instance=ExtResource("10_bjc26")]
+position = Vector2(1095, 439)
+
+[node name="Bandera2" parent="ContenedorBanderas" groups=["bandera"] instance=ExtResource("10_bjc26")]
+position = Vector2(44, 88)
+
+[node name="PausaMenu" parent="." instance=ExtResource("12_d66pi")]
+visible = false

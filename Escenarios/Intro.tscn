@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://3qcpmvc4abye"]
+
+[ext_resource type="Script" path="res://Scripts/intro.gd" id="1_txih3"]
+[ext_resource type="Texture2D" uid="uid://d2vswmypx5yb2" path="res://Graficos/assets fabrica/Imagenes/supertimy intro.png" id="2_xurru"]
+[ext_resource type="AudioStream" uid="uid://da3gwsj1yk6ue" path="res://Sonidos/SUPER TIMMY - OST/SUPER TIMMY - OST/SUPER TIMMY MAIN THEME.wav" id="3_v11xh"]
+
+[node name="Intro" type="Node2D"]
+script = ExtResource("1_txih3")
+
+[node name="Fondo" type="Sprite2D" parent="."]
+position = Vector2(577.75, 321.75)
+scale = Vector2(0.746419, 0.629394)
+texture = ExtResource("2_xurru")
+
+[node name="MusicaIntro" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_v11xh")
+autoplay = true
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 8.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

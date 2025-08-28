@@ -1,0 +1,77 @@
+[gd_scene load_steps=12 format=3 uid="uid://cgx4fsus4i1xp"]
+
+[ext_resource type="Script" path="res://Scripts/pinchos.gd" id="1_ekj70"]
+[ext_resource type="Texture2D" uid="uid://bvskc0cgeoq1e" path="res://Graficos/assets fabrica/6 Traps/4.png" id="1_jh7n8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppa3d"]
+atlas = ExtResource("1_jh7n8")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5887l"]
+atlas = ExtResource("1_jh7n8")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gftyi"]
+atlas = ExtResource("1_jh7n8")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5cfud"]
+atlas = ExtResource("1_jh7n8")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4nji5"]
+atlas = ExtResource("1_jh7n8")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r1frd"]
+atlas = ExtResource("1_jh7n8")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x5y4i"]
+atlas = ExtResource("1_jh7n8")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bw3qi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ppa3d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5887l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gftyi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5cfud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4nji5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r1frd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x5y4i")
+}],
+"loop": true,
+"name": &"pinchos",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cr7nd"]
+size = Vector2(20, 12)
+
+[node name="Pinchos" type="Area2D"]
+script = ExtResource("1_ekj70")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_bw3qi")
+animation = &"pinchos"
+autoplay = "pinchos"
+frame_progress = 0.138948
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 18)
+shape = SubResource("RectangleShape2D_cr7nd")

@@ -1,0 +1,77 @@
+[gd_scene load_steps=12 format=3 uid="uid://mvtplqud3mve"]
+
+[ext_resource type="Texture2D" uid="uid://bictvqom34qwx" path="res://Graficos/assets fabrica/3 Objects/Checkpoints/Checkpoint_Flag_Idle2.png" id="1_7s3j3"]
+[ext_resource type="Script" path="res://Scripts/bandera.gd" id="1_kl402"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2slam"]
+atlas = ExtResource("1_7s3j3")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqbw1"]
+atlas = ExtResource("1_7s3j3")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibpe3"]
+atlas = ExtResource("1_7s3j3")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfl4v"]
+atlas = ExtResource("1_7s3j3")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8eaxc"]
+atlas = ExtResource("1_7s3j3")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6viu7"]
+atlas = ExtResource("1_7s3j3")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4v4t6"]
+atlas = ExtResource("1_7s3j3")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2rd06"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2slam")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqbw1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibpe3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kfl4v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8eaxc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6viu7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4v4t6")
+}],
+"loop": true,
+"name": &"activar",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_66mgj"]
+size = Vector2(31, 46)
+
+[node name="Bandera" type="Area2D"]
+script = ExtResource("1_kl402")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_2rd06")
+animation = &"activar"
+autoplay = "activar"
+frame_progress = 0.612831
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(5.5, 1)
+shape = SubResource("RectangleShape2D_66mgj")

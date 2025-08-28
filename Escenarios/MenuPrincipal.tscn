@@ -1,0 +1,59 @@
+[gd_scene load_steps=6 format=3 uid="uid://cyq27nxckbqae"]
+
+[ext_resource type="Script" path="res://Scripts/MenuPrincipal.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dh32jp5x4cq86" path="res://Graficos/assets fabrica/Imagenes/superTimmy horizontal.png" id="2_d6m4j"]
+[ext_resource type="Texture2D" uid="uid://cvshalafys7q7" path="res://Graficos/assets fabrica/5 GUI/Icons/Icon_01.png" id="2_gs4f5"]
+[ext_resource type="Texture2D" uid="uid://blvdj4wfo6pbq" path="res://Graficos/assets fabrica/5 GUI/Icons/Icon_02.png" id="3_4h70b"]
+[ext_resource type="Texture2D" uid="uid://65c6ep0xhr5q" path="res://Graficos/assets fabrica/5 GUI/Icons/Icon_10.png" id="4_qbpt4"]
+
+[node name="MenuPrincipal" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1150.0
+offset_bottom = 649.0
+texture = ExtResource("2_d6m4j")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 260.0
+offset_top = 182.0
+offset_right = 906.0
+offset_bottom = 517.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="BtnJugar" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/icon_normal_color = Color(1, 0, 0, 1)
+text = "Jugar"
+icon = ExtResource("2_gs4f5")
+
+[node name="BtnElegirNivel" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Elegir Nivel"
+icon = ExtResource("3_4h70b")
+
+[node name="BtnSalir" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/icon_normal_color = Color(0, 0.933333, 0, 1)
+text = "Salir"
+icon = ExtResource("4_qbpt4")
+
+[connection signal="pressed" from="VBoxContainer/BtnJugar" to="." method="_on_btn_jugar_pressed"]
+[connection signal="pressed" from="VBoxContainer/BtnElegirNivel" to="." method="_on_btn_elegir_nivel_pressed"]
+[connection signal="pressed" from="VBoxContainer/BtnSalir" to="." method="_on_btn_salir_pressed"]
